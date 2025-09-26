@@ -1,0 +1,3698 @@
+  create table rani(id number(10),name varchar2(10),sal number(10))
+insert into rani values(1,'rani',10000);
+insert into rani values(2,'rashi',30000);
+insert into rani values(3,'rohan',90000);
+insert into rani values(4,'kiya',80000);
+insert into rani values(5,'ritu', 70000);
+insert into rani values(6,'rahul',60000);
+insert into rani values(7,'amit',160000);
+select * from rani
+
+create or replace procedure p1
+is 
+begin
+    for i in(select * from rani)
+    loop
+        dbms_output.put_line('id:'||i.id||
+        'name:'||i.name||
+        'sal:'||i.sal);
+    end loop;
+end;
+
+execute p1;
+
+create or replace procedure p1
+is 
+cursor c1 is select * from rani where id<=5;
+begin
+    for i in c1
+    loop
+        update rani set sal=sal+5000 where id=i.id;
+    end loop;
+          dbms_output.put_line('data is update');
+end;
+
+begin
+    p1;
+end;
+
+select * from rani;
+select * from rani;
+
+
+create or replace procedure p1(x1 in number,x2 in number,x3 out number)
+is
+begin
+    x3:=(x1+x2)/2;
+    dbms_output.put_line('addition is in'||' '||x3);
+end;
+execute p1;
+
+create or replace package pk1
+is 
+ type rani_ref_cur is ref cursor;
+end;
+
+create or replace procedure p1(x1 out pk1.rani_ref_cur)
+is
+begin
+    open x1 for select * from rani;
+end;
+
+declare
+c1 pk1.rani_ref_cur;
+n1 rani%rowtype;
+begin
+    p1(c1);
+    loop
+        fetch c1 into n1;
+        exit when c1%notfound;
+        dbms_output.put_line(n1.id||n1.name||n1.sal);
+    end loop;
+end;
+
+
+create or replace procedure p1
+is 
+type x1 is table of rani%rowtype;
+x2 x1;
+begin
+    select * bulk collect into x2 from rani;
+    for i in 1..x2.count
+    loop
+        dbms_output.put_line(x2(i).id||
+        x2(i).name||
+        x2(i).sal);
+    end loop;
+end;
+
+
+begin
+    p1;
+end;
+
+
+create or replace procedure p1 
+is 
+type x1 is table of rani%rowtype;
+x2 x1;
+begin
+    select * bulk collect into x2 from rani;
+    for i in 1..x2.count
+    loop
+        dbms_output.put_line(x2(i).id||x2(i).name||x2(i).sal);
+    end loop;
+end;
+
+
+begin
+    p1;
+end;
+
+create or replace procedure p1(n1 in number)
+is
+n2 number(10):=1;
+begin
+    for i in reverse 1..n1
+    loop
+        n2:=n2*i;
+    end loop;
+ dbms_output.put_line('factorial is:'||n2);
+dbms_output.put_line('string is reverse:'||n2);
+
+end;
+
+begin
+    p1(7);
+end;
+
+
+create or replace procedure p1(n1 in varchar)
+is
+n2 varchar2(20):=' ';
+begin
+    for i in reverse 1..length(n1)
+    loop
+        n2:= n2||substr(n1,i,1);
+     end loop;
+    dbms_output.put_line('original string is:'||n1);
+    dbms_output.put_line('string is reverse:'||n2);
+end;
+
+
+begin
+    p1('kalyani');
+end;
+
+
+
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+select * from rani
+
+DECLARE
+cursor c1(x1 number) is select name from rani where id=x1;
+n1 varchar2(10);
+BEGIN
+    open c1(5);
+    loop
+        fetch c1 into n1;
+        exit when c1%notfound;
+        dbms_output.put_line('data is in'||n1);
+    end loop;
+  close c1;
+end;
+
+select * from rh.rani
+
+create table rani(id number(10),name varchar2(10),sal number(10))
+insert into rani values(1,'rani',10000);
+insert into rani values(2,'rashi',30000);
+insert into rani values(3,'rohan',90000);
+insert into rani values(4,'kiya',80000);
+insert into rani values(5,'ritu',70000);
+insert into rani values(6,'rahul',60000);
+insert into rani values(7,'amit',160000);
+
+
+DECLARE
+type ref_cur_type is ref cursor;
+x1 ref_cur_type;
+x2 rani%rowtype;
+BEGIN
+    open x1 for select * from rani;
+    loop
+        fetch x1 into x2;
+        exit when x1%notfound;
+        dbms_output.put_line(x2.id||' '||x2.name||' '||x2.sal);
+    end loop;
+end;
+
+
+DECLARE
+BEGIN
+    for i in(select * from rani)
+    loop
+        dbms_output.put_line(i.name||i.id||i.sal);
+    end loop;
+end;
+
+create table rani2(id number(10),name varchar2(10),sal number(10))
+DECLARE
+cursor c1 is select * from rani;
+n1 rani%rowtype;
+BEGIN
+    open c1;
+    loop
+        fetch c1 into n1;
+        exit when c1%notfound;
+        insert into rani2(id,name,sal) values(10,'kamal',2000);
+    end loop;
+ close c1;
+ end;
+
+ select ( from l2)
+select * from rani
+
+
+DECLARE
+BEGIN
+    for i in(select id,name,sal from rani)
+    loop
+        insert into rani2(id,name,sal)
+        values(i.id,i.name,i.sal);
+        dbms_output.put_line('rows are inserted');
+    end loop;
+end;
+
+select * from rani2
+
+DECLARE
+cursor c1 is select * from rani 
+where id=1 for update of sal;
+n1 rani%rowtype;
+BEGIN
+    open c1;
+    loop
+        fetch c1 into n1;
+        exit when c1%notfound;
+    update rani set sal=sal+10000 where current of c1;
+    dbms_output.put_line('rows are update');
+    end loop;
+close c1;
+end;
+
+select * from rani;
+
+DECLARE
+cursor c1 is select * from rani 
+where id=2 for update of sal;
+n1 rani%rowtype;
+begin
+    open c1;
+    loop
+        fetch c1 into n1;
+        exit when c1%notfound;
+        update rani set sal=sal+10000 
+        where current of c1;
+    end loop;
+    dbms_output.put_line('rows are update');
+close c1;
+end;
+
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+CREATE OR REPLACE FUNCTION calculate_tax (p_income IN NUMBER)
+RETURN NUMBER
+IS
+  v_tax NUMBER := 0;
+BEGIN
+  IF p_income > 1000000 THEN
+    v_tax := (p_income - 1000000) * 0.3 + 500000 * 0.2 + 300000 * 0.1;
+  ELSIF p_income > 500000 THEN
+    v_tax := (p_income - 500000) * 0.2 + 300000 * 0.1;
+  ELSIF p_income > 200000 THEN
+    v_tax := (p_income - 200000) * 0.1;
+  ELSE
+    v_tax := 0;
+  END IF;
+
+  RETURN v_tax;
+END;
+/
+
+
+
+create or replace function tax_rani(sal in number)
+return number
+is
+n1 number(10):=0;
+BEGIN
+    if sal=10000 then
+    n1:=sal*0.2;
+    elsif sal=20000 then
+    n1:=sal*0.4;
+    elsif sal<10000 then
+    n1:=sal*0.1;
+    elsif sal>20000 then
+    n1:=sal*0.8;
+    else
+    n1:=0;
+    end if;
+    return n1;
+end;
+
+select tax_rani(30000) from dual;
+
+
+ create or replace function f1
+ return number
+ is
+ BEGIN
+    return 100*10;
+end;
+
+select f1() from dual;
+
+create or replace function f1 
+return number
+is
+n1 number(10):=10;
+n2 number(10):=20;
+n3 number(10);
+begin
+ n3:=(n1+n2)/2;
+ return n3;
+ end;
+
+ select f1() from dual;
+
+
+ create or replace function f1(x1 in number)
+ return varchar2
+ is
+ n1 varchar2(10);
+ BEGIN
+    select name into n1 from rani where sal=x1;
+    return n1;
+end;
+
+select f1(80000) from dual;
+
+select * from rani order by id;
+
+create or replace function f1
+return sys_refcursor
+is
+c1 sys_refcursor;
+BEGIN
+    open c1 for select * from rani;
+    return c1;
+end;
+
+
+DECLARE
+c1 sys_refcursor;
+n1 rani%rowtype;
+begin
+    c1:=f1;
+    loop
+        fetch c1 into n1;
+        exit when c1%notfound;
+        dbms_output.put_line('id:'||n1.id||
+        ',name:'||n1.name||
+        ',sal:'||n1.sal);
+    end loop;
+end;
+
+
+create or replace type x1 is object(
+    name varchar2(10),
+    id number(10),
+    sal number(10)
+);
+
+create or replace type x2 is table of x1;
+
+create or replace function f1
+return x2 pipelined  
+is
+type x3 is table of x1;
+x4 x3;
+BEGIN
+    select x1(name,sal,id) 
+    bulk collect into x4 from rani;
+    for i in 1..x4.COUNT
+    loop
+        pipe row(x4(i));
+    end loop;
+    return;
+end;
+
+select f1() from dual;
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+select * from rani r1 where 1=(select count(distinct sal) from rani r2 where r1.sal<=r2.sal)
+select max(sal) from rani;
+
+select * from(select sal,rownum r1 from(select distinct sal from rani order by sal desc)) where r1=3;
+select * from rani where rowid in(select max(rowid) from dual)
+select * from(select id,name,sal,dense_rank() over(order by sal desc) r from rani) where r=1;
+
+select * from(select id,name,sal,
+row_number() over(partition by id order by sal desc) 
+r from rani) where r<=3;
+select * from rani
+ 
+ create table nul(id number(10));
+ insert into nul values(1);
+ insert into nul values(2);
+ insert into nul values(3);
+ insert into nul values(null);
+ insert into nul values(4);
+ insert into nul values(null);
+
+ select count(id) from nul;
+ select sum(id)/count(*) from nul;
+ select sum(id)/count(id) from nul;
+
+ select sysdate-sysdate+1 from dual;
+ select sysdate+sysdate from dual;
+ select localtimestamp from dual;
+
+ select * from rani where rownum<=2;
+
+ select substr('rani ashok shirsat',1,
+ instr('rani ashok shirsat',' ')) f1,
+ substr('rani ashok shirsat',
+ instr('rani ashok shirsat',' '),
+ instr('rani ashok shirsat',' ',1,2)-
+ instr('rani ashok shirsat',' ',1,1)) m1,
+ substr('rani ashok shirsat',
+ instr('rani ashok shirsat',' ',-1)) l1 from dual;
+
+  select regexp_substr('shirsatkalyani14@gmail.com','\w+\.\w+') from dual;
+
+ select substr('shirsatkalyani14@gmail.com',1,
+ instr('shirsatkalyani14@gmail.com','@')-3)f1,
+ substr('shirsatkalyani14@gmail.com',
+ instr('shirsatkalyani14@gmail.com','@')+1,
+ instr('shirsatkalyani14@gmail.com','.')+3-
+ instr('shirsatkalyani14@gmail.com','@')+1) from dual;
+
+ select length('yakshakalyani')-length(replace(lower('yakshakalyani'),'a')) from dual;
+ select substr('firstname.midelname.lastname',1,
+ instr('firstname.midelname.lastname','.')-1) f1,
+ substr('firstname.midelname.lastname',
+ instr('firstname.midelname.lastname','.')+1,
+ instr('firstname.midelname.lastname','.',1,2)-   
+ instr('firstname.midelname.lastname','.',1,1)-1) m1,
+ substr('firstname.midelname.lastname',
+ instr('firstname.midelname.lastname','.',-1)) l
+ from dual;
+
+select * from a1
+insert into a1 values(2025,'Q1',10000);
+insert into a1 values(2025,'Q2',10000);
+insert into a1 values(2025,'Q3',20000);
+insert into a1 values(2025,'Q4',30000);
+insert into a1 values(2025,'Q5',40000);
+insert into a1 values(2025,'Q6',50000);
+insert into a1 values(2025,'Q7',60000);
+insert into a1 values(2025,'Q8',70000);
+
+select * from a1
+pivot(sum(amount) for quter in('Q1' as q1,'Q2' as q2,'Q3' as q3,
+'Q4' as q4,'Q5' as q5,'Q6' as q6,'Q7' as q7));
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++Joins+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Write a query to join two tables and fetch all records from the first table, even if there’s no match in the second.
+select e.name,d.Dname from emp1 e 
+left outer join dept d on e.dept=d.dept;
+
+
+How would you join three tables to get employee name, department name, and manager name?
+select e.name,d.dname,m.mname from emp e join dept d on e.dept=d.dept join manage m on d.did=m.did;
+
+
+Given a table with hierarchical data, how would you use a self-join to display parent-child relationships?
+SELECT
+  e.employee_id AS child_id,
+  e.name AS child_name,
+  m.employee_id AS parent_id,
+  m.name AS parent_name
+FROM
+  employees e
+LEFT JOIN employees m
+  ON e.manager_id = m.employee_id;
+
+
+How do you avoid Cartesian joins in Oracle SQL?
+✅ How to Avoid Them
+1. Always Use Explicit Join Conditions
+2. Prefer ANSI JOIN Syntax Over Comma Joins
+3. Double-Check Join Conditions When Joining Multiple Tables
+4. Use Aliases Carefully
+5. Validate Execution Plans
+6. Avoid Using <> in Join Conditions
+7. Use Aggregates or Subqueries Wisely
+
+
+Write a query to find employees who share the same manager using joins.
+SELECT 
+  e1.employee_id AS emp1_id,
+  e1.name AS emp1_name,
+  e2.employee_id AS emp2_id,
+  e2.name AS emp2_name,
+  e1.manager_id
+FROM 
+  employees e1
+JOIN 
+  employees e2
+  ON e1.manager_id = e2.manager_id
+  AND e1.employee_id <> e2.employee_id
+ORDER BY 
+  e1.manager_id, e1.employee_id, e2.employee_id;
+
+
+How do joins impact query performance in Oracle SQL?
+Join Type Matters
+Inner Joins are generally faster than Outer Joins because they return only matching rows.
+Full Outer Joins and Cross Joins can be expensive due to the volume of data they process
+
+
+create table con(id number(10))
+insert into con values(6);
+insert into con values(10);
+insert into con values(11);
+insert into con values(12);
+insert into con values(57);
+insert into con values(77);
+insert into con values(98);
+insert into con values(99);
+insert into con values(100);
+insert into con values(120);
+insert into con values(125);
+
+select * from con
+select id from(select id,lag(id,1) over(order by id) as pvr,
+lead(id,1) over(order by id)as nxt from con) where 
+id=pvr+1 or id=nxt-1;
+
+lag(id,1) over(order by id) as pvr,
+lead(id,1) over(order by id)as nxt
+
+create table t1(name varchar2(10))
+insert into t1 values('A');
+insert into t1 values('B');
+insert into t1 values('C');
+create table t2(name varchar2(10))
+insert into t2 values('D');
+insert into t2 values('E');
+insert into t2 values('F');
+
+with d1 as (select * from t1
+union all
+select * from t2)
+select * from d1.a1,d1.a2
+
+select * from con
+
+select id from(select id,lag(id,1) over(order by id) prv,
+lead(id,1) over(order by id) nxt from con)
+where id=prv+1 or id=nxt-1;
+
+create table t4(id number(10))
+insert into t4 values(1);
+insert into t4 values(2);
+insert into t4 values(3);
+
+select * from t3
+union all
+select * from t4
+order by 1;
+
+select 11-level from dual connect by level<=10;
+
+select level from dual connect by level<=10;
+
+create table nam(name varchar2(20))
+insert into nam values('kalayani');
+insert into nam values('rani');
+insert into nam values('rashi');
+insert into nam values('cisic');
+
+select name from nam 
+where substr(name,1,1)='k' 
+and substr(name,-1,1)='i';
+
+select * from nam where name like 'c%c';
+
+create table att(eno number(10),att_name varchar2(10),att_vanus varchar2(10))
+insert into att values(100,'name','rani');
+insert into att values(100,'address','123 blues');
+insert into att values(100,'phone','7276623005');
+insert into att values(200,'name','rashi');
+insert into att values(200,'address','4 gm road');
+insert into att values(200,'phone','9850762225');
+
+select * from att order by eno
+select * from (select eno,att_name,att_vanus,row_number() 
+over(partition by eno order by eno) r from att)
+case when r=1 then att_name,att_vanus end;
+
+select eno,max(decode(att_name,'name',att_vanus)) nam,
+max(decode(att_name,'address',att_vanus)) add,
+max(decode(att_name,'phone',att_vanus)) pho 
+ from att group by eno;
+
+ select * from att
+
+ select eno,max(decode(att_name,'name',att_vanus))nam_1,
+            max(decode(att_name,'address',att_vanus))add_1,
+            max(decode(att_name,'phone',att_vanus))pho_1
+            from att group by eno;
+
+
+
+ select eno,max(decode(att_name,'name',att_vanus))nam_1,
+            max(decode(att_name,'address',att_vanus))add_1,
+            max(decode(att_name,'phone',att_vanus))pho_1
+            from att group by eno;
+
+with d1 as(select it_no,p_no,acc,item,
+row_number() over(partition by it_no order by it_no)r
+from att1)
+select 
+case when r=1 then it_no end it_no,
+case when r=1 then p_no end p_no,
+case when r=1 then acc end acc,
+item from d1;
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Find the count of subjects each student has taken more than once....in orcale sql
+
+SELECT StudentID, COUNT(*) AS RepeatedSubjectCount
+FROM (
+    SELECT StudentID, SubjectID
+    FROM StudentCourses
+    GROUP BY StudentID, SubjectID
+    HAVING COUNT(*) > 1
+)
+GROUP BY StudentID;
+
+
+Identify students who have repeated more than two subjects.
+
+SELECT sut_id
+FROM (
+    SELECT sut_id, sub
+    FROM student
+    GROUP BY sut_id, sub
+    HAVING COUNT(*) > 1
+)
+GROUP BY sut_id
+HAVING COUNT(*) > 2;
+
+List the student and subject combinations that appear more than once in the enrollment table
+and
+List students who enrolled in the same subject more than once.
+
+SELECT student_id, subject_id, COUNT(*) 
+FROM enrollments 
+GROUP BY student_id, subject_id   
+HAVING COUNT(*) > 1;
+
+Sales Domain
+List customers who purchased the same product more than once.
+
+SELECT cus_id, pro_id
+FROM customer
+GROUP BY cus_id, pro_id
+HAVING COUNT(*) > 1;
+
+List salespersons who sold the same product to the same customer multiple times
+
+SELECT salesperson_id, customer_id, product_id
+FROM sales
+GROUP BY salesperson_id, customer_id, product_id
+HAVING COUNT(*) > 1;
+
+   
+List products that were sold more than once on the same day to the same customer
+SELECT customer_id, product_id, sale_date
+FROM sales
+GROUP BY customer_id, product_id, sale_date
+HAVING COUNT(*) > 1;
+
+List products that were stocked more than once on the same date.
+
+SELECT product_id, TRUNC(stock_date) AS stock_day
+FROM stock_entries
+GROUP BY product_id, TRUNC(stock_date)
+HAVING COUNT(*) > 1;
+
+List suppliers who supplied the same product multiple times.
+
+SELECT supplier_id, product_id
+FROM supplier_orders
+GROUP BY supplier_id, product_id
+HAVING COUNT(*) > 1;
+
+
+Employee/HR Domain
+
+List employees assigned to the same project multiple times.
+SELECT emp_id, proj_id
+FROM emp_proj
+GROUP BY emp_id, proj_id
+HAVING COUNT(*) > 1;
+
+List employees who submitted the same type of request (e.g., leave request) multiple times.
+SELECT emp_id, req_type
+FROM emp_requests
+GROUP BY emp_id, req_type
+HAVING COUNT(*) > 1;
+
+
+List employees who clocked in more than once on the same day
+SELECT emp_id, TRUNC(clock_in_time) AS clock_date
+FROM attendance_log
+GROUP BY emp_id, TRUNC(clock_in_time)
+HAVING COUNT(*) > 1;
+
+Healthcare Domain
+List patients who were prescribed the same medication multiple times.
+SELECT patient_id, medication_name, COUNT(*) AS prescription_count
+FROM prescriptions
+GROUP BY patient_id, medication_name
+HAVING COUNT(*) > 1;
+
+List doctors who saw the same patient more than once in a day.
+SELECT doctor_id, patient_id, visit_date, COUNT(*) AS visit_count
+FROM visits
+GROUP BY doctor_id, patient_id, visit_date
+HAVING COUNT(*) > 1;
+
+
+Banking/Finance Domain
+
+List customers who transferred money to the same recipient more than once.
+SELECT sender_id, recipient_id, COUNT(*) AS transfer_count
+FROM transactions
+GROUP BY sender_id, recipient_id
+HAVING COUNT(*) > 1;
+
+List accounts that had the same transaction type (e.g., withdrawal) multiple times in a single day.
+SELECT account_id,
+       transaction_type,
+       TRUNC(transaction_datetime) AS transaction_date,
+       COUNT(*) AS transaction_count
+FROM transactions
+GROUP BY account_id, transaction_type, TRUNC(transaction_datetime)
+HAVING COUNT(*) > 1;
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++=
+🛒 Sales Domain
+
+Find the number of products each customer has purchased more than once.
+SELECT cus_id, COUNT(*) AS repeated_product_count
+FROM (
+    SELECT cus_id, pro_id
+    FROM customer
+    GROUP BY cus_id, pro_id
+    HAVING COUNT(*) > 1
+) AS repeated_products
+GROUP BY cus_id;
+
+
+Find how many customers bought the same product more than once
+
+SELECT customer_id, product_id, COUNT(*) AS purchase_count
+FROM orders
+GROUP BY customer_id, product_id
+HAVING COUNT(*) > 1;
+
+
+Find the number of times a salesperson sold the same product more than once to the same customer.
+
+SELECT sale_id, pro_id, cus_id, COUNT(*) AS sale_count
+FROM sales
+GROUP BY sale_id, pro_id, cus_id
+HAVING COUNT(*) > 1;
+
+📦 Inventory/Product Domain
+Find how many products each supplier has delivered multiple times.
+
+SELECT sup_id, COUNT(pro_id) AS repeated_product_count
+FROM (
+    SELECT pro_id, sup_id
+    FROM product
+    GROUP BY pro_id, sup_id
+    HAVING COUNT(*) > 1
+)
+GROUP BY sup_id;
+
+Find the count of items that were restocked more than once by each warehouse
+SELECT warehouse_id,
+       COUNT(DISTINCT item_id) AS items_restocked_more_than_once
+FROM (
+    SELECT warehouse_id,
+           item_id,
+           COUNT(*) AS restock_count
+    FROM restocks
+    GROUP BY warehouse_id, item_id
+    HAVING COUNT(*) > 1
+)
+GROUP BY warehouse_id;
+
+Find how many projects each employee has been assigned to more than once.
+SELECT emp_id,
+       COUNT(*) AS repeated_projects
+FROM (
+    SELECT emp_id,
+           proj_id,
+           COUNT(*) AS assign_count
+    FROM emp
+    GROUP BY emp_id, proj_id
+    HAVING COUNT(*) > 1
+)
+GROUP BY emp_id;
+
+Find the count of duplicate leave requests submitted by each employee.
+SELECT emp_id,
+       COUNT(*) AS duplicate_requests
+FROM (
+    SELECT emp_id,
+           leave_date,
+           leave_type,
+           COUNT(*) AS request_count
+    FROM leave_requests
+    GROUP BY emp_id, leave_date, leave_type
+    HAVING COUNT(*) > 1
+)
+GROUP BY emp_id;
+
+Find how many days each employee clocked in more than once.
+
+SELECT emp_id,
+       COUNT(*) AS multi_clockin_days
+FROM (
+    SELECT emp_id,
+           TRUNC(clock_in_time) AS clock_in_date,
+           COUNT(*) AS clockin_count
+    FROM attendance
+    GROUP BY emp_id, TRUNC(clock_in_time)
+    HAVING COUNT(*) > 1
+)
+GROUP BY emp_id;
+
+🏥 Healthcare Domain
+Find the number of medications each patient has been prescribed more than once.
+
+SELECT patient_id,
+       COUNT(*) AS repeated_medications
+FROM (
+    SELECT patient_id,
+           medication_id,
+           COUNT(*) AS prescription_count
+    FROM prescriptions
+    GROUP BY patient_id, medication_id
+    HAVING COUNT(*) > 1
+)
+GROUP BY patient_id;
+
+Find how many patients each doctor saw more than once on the same day.
+SELECT doctor_id,
+       COUNT(*) AS repeat_patients_per_day
+FROM (
+    SELECT doctor_id,
+           patient_id,
+           TRUNC(appointment_time) AS appointment_date,
+           COUNT(*) AS visit_count
+    FROM appointments
+    GROUP BY doctor_id, patient_id, TRUNC(appointment_time)
+    HAVING COUNT(*) > 1
+)
+GROUP BY doctor_id;
+
+Find how many times each customer made the same transaction more than once (e.g., repeated withdrawals)
+SELECT customer_id,
+       transaction_type,
+       amount,
+       COUNT(*) AS repeat_count
+FROM transactions
+GROUP BY customer_id, transaction_type, amount
+HAVING COUNT(*) > 1;
+
+Find the count of recipients each customer transferred money to more than once.
+SELECT customer_id,
+       COUNT(DISTINCT recipient_id) AS repeat_recipient_count
+FROM (
+    SELECT customer_id,
+           recipient_id,
+           COUNT(*) AS txn_count
+    FROM transactions
+    WHERE transaction_type = 'transfer'
+    GROUP BY customer_id, recipient_id
+    HAVING COUNT(*) > 1
+)
+GROUP BY customer_id;
+     
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+select * from nul
+select count(*) from nul
+select count(id) from nul
+select avg(id) from nul
+select sum(id) from nul;
+select sysdate-sysdate from dual
+select sysdate+sysdate from dual;
+select max(rownum) from nul;
+
+select * from nam where substr(name,1,1)='c' and substr(name,-1,1)='c';
+select * from nam where name like 'c%c';
+select * from con
+
+select id from(select id,lag(id,1) over(order by id) prv,lead(id,1) 
+over(order by id) nxt from con) where id=prv+1 or id=nxt-1;
+
+
+select max(sal) from rani;
+select * from rani r2 where 1=
+(select count(distinct sal) from rani r1 where r2.sal<=r1.sal)
+
+select * from(select sal,dense_rank() over(order by sal desc)r from rani) where r<=2;
+select * from(select sal,row_number() over(partition by id order by sal desc) r from rani) where r<=2;
+select * from rani r1 where rowid in(select max(rowid) from rani r2 where r1.id=r2.id)
+delete from rani r1 where rowid not in(select max(rowid) from rani r2 where r1.id=r2.id)
+with d1 as (select sal,row_number() 
+over(partition by id order by id) r from rani)
+delete from d1 where rowid in(select sal from 
+rani where r>1);
+select * from rani where rownum=1
+union all
+select * from rani where rowid in(select max(rowid) from rani);
+
+
+List doctors who saw the same patient more than once in a single week.
+SELECT doctor_id, patient_id, TRUNC(visit_date, 'IW') AS week_start, COUNT(*) AS visit_count
+FROM appointments
+GROUP BY doctor_id, patient_id, TRUNC(visit_date, 'IW')
+HAVING COUNT(*) > 1;
+
+
+Find all [entities] with exact duplicate data entries (excluding primary key).
+
+SELECT column1, column2, ..., COUNT(*)
+FROM your_table
+GROUP BY column1, column2, ...
+HAVING COUNT(*) > 1;
+
+
+List top 5 [entity]s with the most repeated entries.
+select * From(select id,row_number over(partition by id order by id desc) r from emp) where r<=5;
+
+SELECT entity, COUNT(*) AS repeat_count
+FROM your_table
+GROUP BY entity
+ORDER BY repeat_count DESC
+FETCH FIRST 5 ROWS ONLY;
+
+Find users who logged in multiple times within the same minute.
+SELECT user_id,
+       TO_CHAR(login_timestamp, 'YYYY-MM-DD HH24:MI') AS login_minute,
+       COUNT(*) AS login_count
+FROM login_activity
+GROUP BY user_id, TO_CHAR(login_timestamp, 'YYYY-MM-DD HH24:MI')
+HAVING COUNT(*) > 1;
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+✅ Example: Using DBMS_SCHEDULER to Automate an ELT Job
+Let’s say you have a PL/SQL package like this:
+BEGIN
+  patient_data_pkg.load_and_transform_patient_data;
+END;
+
+
+🔹 Step 1: Create a Scheduler Program
+
+
+BEGIN
+  DBMS_SCHEDULER.create_program (
+    program_name   => 'LOAD_PATIENT_PROGRAM',
+    program_type   => 'PLSQL_BLOCK',
+    program_action => 'BEGIN patient_data_pkg.load_and_transform_patient_data; END;',
+    number_of_arguments => 0,
+    enabled        => FALSE,
+    comments       => 'Program to load and transform patient data');
+END;
+/
+
+🔹 Step 2: Create a Scheduler Job
+BEGIN
+  DBMS_SCHEDULER.create_job (
+    job_name        => 'LOAD_PATIENT_JOB',
+    program_name    => 'LOAD_PATIENT_PROGRAM',
+    start_date      => SYSTIMESTAMP,
+    repeat_interval => 'FREQ=DAILY; BYHOUR=01; BYMINUTE=00',  -- daily at 1:00 AM
+    enabled         => TRUE,
+    comments        => 'Daily load job for patient data');
+END;
+/
+
+
+🔹 Step 3: Monitor the Job
+You can check status using:
+SELECT job_name, status, run_duration, log_date
+FROM   dba_scheduler_job_run_details
+WHERE  job_name = 'LOAD_PATIENT_JOB'
+ORDER BY log_date DESC;
+
+
+MediCore Sync (for healthcare or patient data pipelines)
+
+
+Designed and implemented an Oracle PL/SQL ELT pipeline to ingest and 
+transform sales and inventory data from multiple source systems into a centralized Oracle Data Warehouse. 
+Built efficient PL/SQL procedures to handle data validation, error logging, and incremental loads. 
+Optimized performance using partitioning, bulk collect, and parallel execution.
+
+
+✅ Project Title: MediCore Sync
+Technology Stack: Oracle 12 PL/SQL, SQL*Loader, Oracle Scheduler
+
+👤 Your Role: Oracle PL/SQL ETL Developer
+🧰 Roles & Responsibilities
+
+🔹 Data Extraction
+1)Extracted patient, diagnosis, prescription, and billing data from flat files, HL7 feeds, and legacy databases (like MS SQL Server and MySQL).
+2)Used SQL*Loader and external tables to bulk load data into Oracle staging tables.
+
+🔹 Data Loading & Staging
+Designed staging schemas in Oracle to load raw data before transformation.
+Wrote scripts to handle file validations (file size, format, record count) before load.
+
+🔹 Data Transformation using PL/SQL
+Developed and optimized complex PL/SQL procedures, functions, packages, and views to:
+
+🔹 Performance Tuning
+Used bulk collect, forall, parallel DML, and materialized views to improve transformation speed.
+
+Analyzed execution plans and tuned SQL queries to reduce CPU and I/O usage.
+
+🔹 Error Handling & Logging
+Implemented custom error logging tables and audit trails.
+
+Used exception handling in PL/SQL blocks to ensure reliable batch processing.
+
+🔹 Job Scheduling & Automation
+Automated ETL jobs using Oracle Scheduler or external tools like Control-M.
+
+Monitored job status and logs regularly, ensuring SLAs were met.
+
+
+🧩 Summary: Your Role in Job Scheduling
+As an Oracle PL/SQL ETL Developer, you will:
+
+1)Write PL/SQL procedures for ELT logic
+
+2)Schedule these jobs using DBMS_SCHEDULER or external tools
+
+3)Handle logging, alerts, and dependencies
+
+4)Ensure jobs are recoverable and traceable
+
+
+
+Write a PL/SQL procedure to load data from a staging table into a target table with validations.
+
+🏥 Example Scenario: MediCore Sync Project (Healthcare)
+Staging Table: stg_patient_data
+(raw incoming patient records from external systems)
+Target Table: dim_patient
+(cleansed and validated dimension table in the data warehouse)
+Log Table: etl_error_log
+(records rows that failed validation during ETL)
+
+
+🔧 Table Structures (Simplified for Example)
+-- Staging Table
+CREATE TABLE stg_patient_data (
+  patient_id    NUMBER,
+  full_name     VARCHAR2(100),
+  dob           DATE,
+  gender        VARCHAR2(10),
+  load_date     DATE
+);
+
+-- Target Table
+CREATE TABLE dim_patient (
+  patient_key   NUMBER PRIMARY KEY,
+  patient_id    NUMBER,
+  full_name     VARCHAR2(100),
+  dob           DATE,
+  gender        VARCHAR2(10),
+  active_flag   CHAR(1),
+  insert_date   DATE
+);
+
+-- Error Log Table
+CREATE TABLE etl_error_log (
+  error_id      NUMBER GENERATED BY DEFAULT AS IDENTITY,
+  table_name    VARCHAR2(50),
+  record_id     NUMBER,
+  error_message VARCHAR2(4000),
+  log_date      DATE DEFAULT SYSDATE
+);
+
+
+✅ PL/SQL Procedure: load_patient_data
+CREATE OR REPLACE PROCEDURE load_patient_data IS
+  CURSOR c_stg IS
+    SELECT *
+    FROM stg_patient_data;
+
+  v_err_msg VARCHAR2(4000);
+BEGIN
+  FOR rec IN c_stg LOOP
+    BEGIN
+      -- Basic Validations
+      IF rec.patient_id IS NULL THEN
+        RAISE_APPLICATION_ERROR(-20001, 'Patient ID is missing');
+      ELSIF rec.dob IS NULL OR rec.dob > SYSDATE THEN
+        RAISE_APPLICATION_ERROR(-20002, 'Invalid date of birth');
+      ELSIF rec.gender NOT IN ('Male', 'Female', 'Other') THEN
+        RAISE_APPLICATION_ERROR(-20003, 'Invalid gender');
+      END IF;
+
+      -- Load into Target Table
+      INSERT INTO dim_patient (
+        patient_key,
+        patient_id,
+        full_name,
+        dob,
+        gender,
+        active_flag,
+        insert_date
+      ) VALUES (
+        dim_patient_seq.NEXTVAL,  -- Assume a sequence for surrogate key
+        rec.patient_id,
+        rec.full_name,
+        rec.dob,
+        rec.gender,
+        'Y',
+        SYSDATE
+      );
+
+    EXCEPTION
+      WHEN OTHERS THEN
+        -- Log errors to error log table
+        v_err_msg := SQLERRM;
+        INSERT INTO etl_error_log (
+          table_name, record_id, error_message
+        ) VALUES (
+          'stg_patient_data', rec.patient_id, v_err_msg
+        );
+        -- Continue with next record
+    END;
+  END LOOP;
+
+  COMMIT;
+
+  DBMS_OUTPUT.PUT_LINE('Patient data load completed.');
+END;
+/
+
+
+Demonstrate how you would implement bulk processing (BULK COLLECT and FORALL) to improve performance.
+
+🏥 Scenario: ELT in Healthcare Data Project
+You're loading validated patient data from:
+stg_patient_data → dim_patient
+
+🔹 1. Create Required Tables (if not already)
+-- Assuming dim_patient_seq already exists
+CREATE SEQUENCE dim_patient_seq START WITH 1;
+
+-- Target table
+CREATE TABLE dim_patient (
+  patient_key   NUMBER PRIMARY KEY,
+  patient_id    NUMBER,
+  full_name     VARCHAR2(100),
+  dob           DATE,
+  gender        VARCHAR2(10),
+  active_flag   CHAR(1),
+  insert_date   DATE
+);
+
+
+
+🔹 2. PL/SQL Procedure with BULK COLLECT + FORALL
+CREATE OR REPLACE PROCEDURE load_patient_bulk IS
+  -- Define PL/SQL table types
+  TYPE patient_id_tab     IS TABLE OF stg_patient_data.patient_id%TYPE;
+  TYPE full_name_tab      IS TABLE OF stg_patient_data.full_name%TYPE;
+  TYPE dob_tab            IS TABLE OF stg_patient_data.dob%TYPE;
+  TYPE gender_tab         IS TABLE OF stg_patient_data.gender%TYPE;
+
+  -- Declare variables
+  v_patient_id     patient_id_tab;
+  v_full_name      full_name_tab;
+  v_dob            dob_tab;
+  v_gender         gender_tab;
+
+BEGIN
+  -- Bulk collect from staging table
+  SELECT patient_id, full_name, dob, gender
+  BULK COLLECT INTO v_patient_id, v_full_name, v_dob, v_gender
+  FROM stg_patient_data
+  WHERE patient_id IS NOT NULL
+    AND dob IS NOT NULL
+    AND gender IN ('Male', 'Female', 'Other');
+
+  -- Bulk insert using FORALL
+  FORALL i IN v_patient_id.FIRST .. v_patient_id.LAST
+    INSERT INTO dim_patient (
+      patient_key, patient_id, full_name, dob, gender, active_flag, insert_date
+    ) VALUES (
+      dim_patient_seq.NEXTVAL,
+      v_patient_id(i),
+      v_full_name(i),
+      v_dob(i),
+      v_gender(i),
+      'Y',
+      SYSDATE
+    );
+
+  COMMIT;
+
+  DBMS_OUTPUT.PUT_LINE(SQL%ROWCOUNT || ' records inserted using bulk processing.');
+
+EXCEPTION
+  WHEN OTHERS THEN
+    DBMS_OUTPUT.PUT_LINE('Error during bulk load: ' || SQLERRM);
+    ROLLBACK;
+END;
+/
+
+🧪 Run It
+BEGIN
+  load_patient_bulk;
+END;
+
+
+Write a script to identify and remove duplicate records from a table.
+
+-- Step 1: Identify duplicates based on key columns
+-- Assuming 'your_table' has an 'id' column and columns 'name', 'email', and 'phone'
+WITH duplicates AS (
+    SELECT
+        MIN(id) AS keep_id,
+        name, email, phone
+    FROM your_table
+    GROUP BY name, email, phone
+)
+
+-- Step 2: Delete records that match duplicated data but aren't the one we want to keep
+DELETE FROM your_table
+WHERE id NOT IN (
+    SELECT keep_id FROM duplicates
+)
+AND (name, email, phone) IN (
+    SELECT name, email, phone FROM duplicates
+);
+
+
+
+
+How do you write error logging in your PL/SQL ETL package? Provide a sample exception block.
+
+DECLARE
+    v_job_id     NUMBER := 101; -- Example job identifier
+    v_step_name  VARCHAR2(100) := 'Load_Customers';
+BEGIN
+    -- Main ETL logic goes here
+    -- For example: MERGE, INSERT, UPDATE operations
+
+    -- Simulated error for demonstration
+    RAISE_APPLICATION_ERROR(-20001, 'Simulated ETL failure');
+    
+EXCEPTION
+    WHEN OTHERS THEN
+        INSERT INTO etl_error_log (
+            job_id,
+            step_name,
+            error_code,
+            error_message,
+            error_timestamp
+        )
+        VALUES (
+            v_job_id,
+            v_step_name,
+            SQLCODE,
+            SQLERRM,
+            SYSDATE
+        );
+
+        COMMIT; -- Log the error before re-raising
+
+        RAISE;
+END;
+
+
+Write a function that returns the count of active patients admitted in the last 7 days.
+CREATE OR REPLACE FUNCTION get_recent_active_patient_count
+RETURN NUMBER
+IS
+    v_count NUMBER;
+BEGIN
+    SELECT COUNT(*)
+    INTO v_count
+    FROM patients
+    WHERE status = 'ACTIVE'
+      AND admission_date >= TRUNC(SYSDATE) - 7;
+
+    RETURN v_count;
+END;
+
+Write a cursor-based loop to transform and update data in a table.
+DECLARE
+    CURSOR cur_sales IS
+        SELECT sale_id, amount FROM sales WHERE amount > 1000;
+
+    v_discounted NUMBER;
+BEGIN
+    FOR rec IN cur_sales LOOP
+        -- Apply 10% discount
+        v_discounted := rec.amount * 0.9;
+
+        -- Update the row with the new discounted amount
+        UPDATE sales
+        SET discounted_amount = v_discounted
+        WHERE sale_id = rec.sale_id;
+    END LOOP;
+
+    COMMIT;
+END;
+
+
+Write a query or procedure to handle SCD Type 2 logic in a dimension table.
+CREATE OR REPLACE PROCEDURE scd2_customer_load IS
+BEGIN
+    FOR rec IN (
+        SELECT * FROM stg_customer
+    ) LOOP
+        -- Check if the record exists and if any tracked attribute has changed
+        DECLARE
+            v_exists NUMBER;
+        BEGIN
+            SELECT COUNT(*)
+            INTO v_exists
+            FROM customer_dim
+            WHERE customer_id = rec.customer_id
+              AND current_flag = 'Y'
+              AND (
+                  customer_name != rec.customer_name OR
+                  customer_status != rec.customer_status
+              );
+
+            IF v_exists > 0 THEN
+                -- Expire the current record
+                UPDATE customer_dim
+                SET expiration_date = SYSDATE,
+                    current_flag = 'N'
+                WHERE customer_id = rec.customer_id
+                  AND current_flag = 'Y';
+
+                -- Insert new version of the record
+                INSERT INTO customer_dim (
+                    customer_id,
+                    customer_name,
+                    customer_status,
+                    effective_date,
+                    expiration_date,
+                    current_flag
+                )
+                VALUES (
+                    rec.customer_id,
+                    rec.customer_name,
+                    rec.customer_status,
+                    SYSDATE,
+                    NULL,
+                    'Y'
+                );
+            ELSIF v_exists = 0 THEN
+                -- If it's a brand new customer
+                INSERT INTO customer_dim (
+                    customer_id,
+                    customer_name,
+                    customer_status,
+                    effective_date,
+                    expiration_date,
+                    current_flag
+                )
+                VALUES (
+                    rec.customer_id,
+                    rec.customer_name,
+                    rec.customer_status,
+                    SYSDATE,
+                    NULL,
+                    'Y'
+                );
+            END IF;
+        END;
+    END LOOP;
+
+    COMMIT;
+END;
+
+🔹 2. ETL Data Flow & Process Design
+Design an ETL pipeline that loads data from a CSV file to a dimension table.
+1. Extract Data
+
+Option A: Use SQL*Loader or External Tables to read the CSV
+-- External table example
+CREATE TABLE ext_customer (
+    customer_id     VARCHAR2(20),
+    customer_name   VARCHAR2(100),
+    customer_status VARCHAR2(20)
+)
+ORGANIZATION EXTERNAL
+(
+    TYPE ORACLE_LOADER
+    DEFAULT DIRECTORY ext_dir
+    ACCESS PARAMETERS
+    (
+        RECORDS DELIMITED BY NEWLINE
+        FIELDS TERMINATED BY ','
+        MISSING FIELD VALUES ARE NULL
+    )
+    LOCATION ('customer_data.csv')
+)
+REJECT LIMIT UNLIMITED;
+
+
+2. Transform Data (PL/SQL Procedure)
+
+FOR rec IN (SELECT * FROM ext_customer) LOOP
+    -- Check for change
+    SELECT COUNT(*) INTO v_exists
+    FROM dim_customer
+    WHERE customer_id = rec.customer_id
+      AND current_flag = 'Y'
+      AND (customer_name != rec.customer_name OR
+           customer_status != rec.customer_status);
+
+    IF v_exists > 0 THEN
+        -- Expire existing
+        UPDATE dim_customer
+        SET expiration_date = SYSDATE, current_flag = 'N'
+        WHERE customer_id = rec.customer_id AND current_flag = 'Y';
+
+        -- Insert new version
+        INSERT INTO dim_customer (
+            customer_id, customer_name, customer_status,
+            effective_date, expiration_date, current_flag
+        ) VALUES (
+            rec.customer_id, rec.customer_name, rec.customer_status,
+            SYSDATE, NULL, 'Y'
+        );
+    ELSIF v_exists = 0 THEN
+        -- Insert new customer
+        INSERT INTO dim_customer (
+            customer_id, customer_name, customer_status,
+            effective_date, expiration_date, current_flag
+        ) VALUES (
+            rec.customer_id, rec.customer_name, rec.customer_status,
+            SYSDATE, NULL, 'Y'
+        );
+    END IF;
+END LOOP;
+
+
+How do you handle schema changes in source data during ETL runs?
+🔧 Strategies to Handle Schema Changes in PL/SQL ETL
+
+1. Use External Tables or SQLLoader with Flexibility*
+
+1.Define fields as optional using MISSING FIELD VALUES ARE NULL
+2.Avoid hardcoding column positions—use column names
+3.Use error-handling mechanisms (REJECT LIMIT, bad file)
+
+2. Metadata-Driven Processing
+
+1.Store source schema metadata (column names, types) in a control table
+2.Use dynamic SQL (EXECUTE IMMEDIATE) to adapt to changes
+DECLARE
+    v_sql VARCHAR2(4000);
+BEGIN
+    -- Example dynamic SELECT based on metadata
+    v_sql := 'INSERT INTO target_table (' || get_column_list() || ')
+              SELECT ' || get_column_list() || ' FROM source_table';
+    EXECUTE IMMEDIATE v_sql;
+END;
+Functions like get_column_list() return column names that match both schemas.
+
+3. Validation Before Load
+
+1.Compare source structure to expected schema (via ALL_TAB_COLUMNS)
+2.Flag mismatches and log them
+3,Skip or abort ETL if breaking change is detected
+
+SELECT column_name, data_type
+FROM ALL_TAB_COLUMNS
+WHERE table_name = 'SOURCE_TABLE';
+
+4. Audit & Logging
+
+1.Log schema versions with timestamp
+2.Create an etl_schema_log table to track when and what changed
+
+INSERT INTO etl_schema_log (table_name, change_type, detected_on)
+VALUES ('source_table', 'added column: new_field', SYSDATE);
+
+5. Refactor Using PL/SQL Packages
+
+Encapsulate ETL logic into packages so you can isolate schema-specific code
+Maintain package versioning alongside schema changes
+
+
+What steps would you take to ensure idempotent (non-duplicate) data loads in ELT?
+1.Use a unique identifier (e.g., customer_id, transaction_id) to detect duplicates.
+2.Create constraints or use UPSERT logic to prevent multiple inserts.
+3.Use MERGE Statements (UPSERT)
+4.Create Unique Indexes or Constraints
+5. De-duplicate During Transformation
+Before loading, apply filters using window functions or ROW_NUMBER() logic.
+
+
+
+Create a job flow to load data, validate it, log the results, and notify on failure.
+
+🧩 Step-by-Step Job Flow in Oracle
+1. Data Load Procedure
+Create a stored procedure to load data into the desired table from a staging source.
+
+CREATE OR REPLACE PROCEDURE load_data IS
+BEGIN
+    INSERT INTO target_table (col1, col2)
+    SELECT col1, col2 FROM staging_table;
+
+    COMMIT;
+EXCEPTION
+    WHEN OTHERS THEN
+        log_error('load_data', SQLERRM);
+        raise_application_error(-20001, 'Load failed');
+END;
+
+2. Validation Procedure
+Create a procedure to validate the data—for example, checking for NULLs or duplicates.
+CREATE OR REPLACE PROCEDURE validate_data IS
+    v_count NUMBER;
+BEGIN
+    SELECT COUNT(*) INTO v_count FROM target_table WHERE col1 IS NULL;
+
+    IF v_count > 0 THEN
+        log_error('validate_data', 'Validation failed: NULL values found');
+        raise_application_error(-20002, 'Validation failed');
+    END IF;
+END;
+
+3. Logging Procedure
+A helper procedure to log errors and messages into a job_log table.
+
+CREATE OR REPLACE PROCEDURE log_error(p_step VARCHAR2, p_message VARCHAR2) IS
+BEGIN
+    INSERT INTO job_log (step_name, log_message, log_time)
+    VALUES (p_step, p_message, SYSDATE);
+    COMMIT;
+END;
+
+4. Notification Procedure (Email or Alert)
+
+You can use UTL_MAIL or DBMS_ALERT to notify on failure.
+
+CREATE OR REPLACE PROCEDURE notify_failure(p_step VARCHAR2, p_message VARCHAR2) IS
+BEGIN
+    UTL_MAIL.send(
+        sender    => 'oracle@yourdomain.com',
+        recipients=> 'admin@yourdomain.com',
+        subject   => 'Job Failure Alert',
+        message   => 'Step: ' || p_step || CHR(10) || 'Message: ' || p_message
+    );
+END;
+
+5. Master Job Procedure
+
+Chain everything together, and call the notification on failure.
+CREATE OR REPLACE PROCEDURE run_job_flow IS
+BEGIN
+    load_data;
+    validate_data;
+EXCEPTION
+    WHEN OTHERS THEN
+        log_error('run_job_flow', SQLERRM);
+        notify_failure('run_job_flow', SQLERRM);
+        -- Optional: rollback or alert
+END;
+
+6. Schedule the Job
+Use Oracle Scheduler (DBMS_SCHEDULER) to run this job automatically.
+BEGIN
+    DBMS_SCHEDULER.create_job (
+        job_name        => 'data_job',
+        job_type        => 'STORED_PROCEDURE',
+        job_action      => 'run_job_flow',
+        start_date      => SYSDATE,
+        repeat_interval => 'FREQ=HOURLY',
+        enabled         => TRUE
+    );
+END;
+
+
+Design a mechanism to detect and alert if input data files are missing
+
+🛠️ Mechanism to Detect and Alert Missing Files
+
+1. Create a Directory Object
+Define a directory object that points to the OS-level folder where data files are expected.
+CREATE OR REPLACE DIRECTORY data_dir AS '/path/to/data/files';
+Note: The Oracle database must have access to this path on the server.
+
+2. Create a PL/SQL Procedure to Check File Presence
+Use UTL_FILE or DBMS_LOB.FILEEXISTS to verify the file presence.
+
+CREATE OR REPLACE PROCEDURE check_input_file IS
+    file_missing BOOLEAN := FALSE;
+BEGIN
+    -- Attempt to open the expected file
+    DECLARE
+        fhandle UTL_FILE.FILE_TYPE;
+    BEGIN
+        fhandle := UTL_FILE.FOPEN('DATA_DIR', 'input_data.csv', 'R');
+        UTL_FILE.FCLOSE(fhandle);
+    EXCEPTION
+        WHEN UTL_FILE.INVALID_PATH OR UTL_FILE.INVALID_OPERATION OR UTL_FILE.READ_ERROR THEN
+            file_missing := TRUE;
+    END;
+
+    IF file_missing THEN
+        log_error('check_input_file', 'File input_data.csv missing');
+        notify_failure('check_input_file', 'File input_data.csv is missing');
+    END IF;
+END;
+
+3. Error Logging Procedure
+CREATE OR REPLACE PROCEDURE log_error(p_step VARCHAR2, p_message VARCHAR2) IS
+BEGIN
+    INSERT INTO job_log (step_name, log_message, log_time)
+    VALUES (p_step, p_message, SYSDATE);
+    COMMIT;
+END;
+
+4. Notification Procedure
+CREATE OR REPLACE PROCEDURE notify_failure(p_step VARCHAR2, p_message VARCHAR2) IS
+BEGIN
+    UTL_MAIL.send(
+        sender     => 'oracle@yourdomain.com',
+        recipients => 'admin@yourdomain.com',
+        subject    => 'Data File Missing Alert',
+        message    => 'Step: ' || p_step || CHR(10) || 'Message: ' || p_message
+    );
+END;
+You must configure UTL_MAIL with proper SMTP settings to enable email alerts.
+
+5. Schedule the File Check
+Automate this via Oracle Scheduler.
+
+BEGIN
+    DBMS_SCHEDULER.create_job (
+        job_name        => 'check_file_job',
+        job_type        => 'STORED_PROCEDURE',
+        job_action      => 'check_input_file',
+        start_date      => SYSDATE,
+        repeat_interval => 'FREQ=DAILY; BYHOUR=7',
+        enabled         => TRUE
+    );
+END;
+
+
+Show how you would tune a slow-running PL/SQL procedure.
+
+
+Explain the impact of COMMIT inside a loop and how to avoid performance issues.
+⚠️ Impact of COMMIT Inside a Loop
+1.Excessive I/O Overhead: Each COMMIT forces Oracle to write redo logs and release locks, 
+which adds significant overhead when done repeatedly inside a loop
+
+2.Context Switching: PL/SQL switches between SQL and PL/SQL engines during each COMMIT, 
+increasing CPU usage and slowing down execution
+
+3.Loss of Atomicity: If a failure occurs mid-loop, previously committed changes can't be rolled back,
+ leading to partial updates and inconsistent data
+
+4.Undo Segment Pressure: Frequent commits reduce undo retention, making it harder to recover or audit changes.
+
+5.Concurrency Issues: Committing inside loops can cause blocking or deadlocks, especially in high-volume environments
+
+✅ Best Practices to Avoid Performance Issues
+Commit Once After the Loop This ensures atomicity and minimizes overhead:
+BEGIN
+  FOR rec IN (SELECT * FROM my_table) LOOP
+    -- process record
+  END LOOP;
+  COMMIT;
+END;
+
+Use Bulk Processing Replace row-by-row operations with FORALL and BULK COLLECT to reduce context switches:
+FORALL i IN 1..l_data.COUNT
+  UPDATE my_table SET col = val WHERE id = l_data(i).id;
+COMMIT;
+
+Batch Commits (if needed) For massive data volumes, commit every N rows to balance performance and recoverability:
+IF mod(counter, 1000) = 0 THEN
+  COMMIT;
+END IF;
+
+Use Autonomous Transactions Carefully Only for logging or audit purposes—not for core data changes.
+
+
+Write a query that demonstrates the use of indexing or partitioning for large table scans
+
+📚 Example Table Setup
+CREATE TABLE sales_data (
+  sale_id         NUMBER,
+  region          VARCHAR2(50),
+  sale_date       DATE,
+  amount          NUMBER
+)
+PARTITION BY RANGE (sale_date) (
+  PARTITION p_2020 VALUES LESS THAN (TO_DATE('01-JAN-2021','DD-MON-YYYY')),
+  PARTITION p_2021 VALUES LESS THAN (TO_DATE('01-JAN-2022','DD-MON-YYYY')),
+  PARTITION p_2022 VALUES LESS THAN (TO_DATE('01-JAN-2023','DD-MON-YYYY'))
+);
+
+🔍 Create Index to Speed Up Queries
+CREATE INDEX idx_sales_region ON sales_data(region);
+
+🧠 Query Using Partition Pruning and Index
+SELECT region, SUM(amount) AS total_sales
+FROM sales_data
+WHERE sale_date BETWEEN TO_DATE('01-JAN-2022','DD-MON-YYYY') 
+                    AND TO_DATE('31-DEC-2022','DD-MON-YYYY')
+  AND region = 'West'
+GROUP BY region;
+
+
+What are the differences between MERGE, UPDATE, and INSERT for large datasets, and when would you use each?
+
+🔄 MERGE (a.k.a. UPSERT)
+Purpose: Combines INSERT and UPDATE logic in one statement.
+Use When:
+1.You need to synchronize data between two tables.
+2.You’re not sure if a record exists and want to insert if missing, update if present.
+
+Pros:
+1.Cleaner logic for mixed operations.
+2.Can be more efficient than separate UPDATE + INSERT for large datasets.
+
+Cons:
+1.Slightly more overhead than pure UPDATE or INSERT if only one operation is needed.
+2.May require careful indexing and join conditions to avoid performance issues
+
+MERGE INTO target_table t
+USING source_table s
+ON (t.id = s.id)
+WHEN MATCHED THEN
+  UPDATE SET t.value = s.value
+WHEN NOT MATCHED THEN
+  INSERT (id, value) VALUES (s.id, s.value);
+
+✏️ UPDATE
+Purpose: Modifies existing rows.
+Use When:
+1.You’re certain the rows exist.
+2.You only need to change values, not add new records.
+
+Pros:
+
+1.Simple and fast for targeted changes.
+2.Less overhead than MERGE if no inserts are needed.
+
+Cons:
+1.Can be slow on large tables without proper indexing.
+2.May require dropping indexes temporarily for bulk updates
+
+UPDATE target_table
+SET value = 'new_value'
+WHERE condition;
+
+➕ INSERT
+
+Purpose: Adds new rows.
+Use When:
+1.You’re adding data that doesn’t already exist.
+2.You’re loading bulk data into an empty or staging table.
+
+Pros:
+1.Fast with direct-path insert (APPEND hint).
+2.Ideal for ETL and batch loads.
+
+Cons:
+1.Duplicate key errors if constraints aren’t handled.
+2.No built-in logic for updates.
+
+INSERT INTO target_table (id, value)
+SELECT id, value FROM source_table
+WHERE NOT EXISTS (
+  SELECT 1 FROM target_table WHERE target_table.id = source_table.id
+);
+
+Have you used pipelined functions or parallel DML? If yes, how?
+🚀 Pipelined Table Functions
+These are great for transforming and streaming data in a highly efficient way.
+Use Cases:
+1.Real-time ETL or complex data transformations
+2.Returning rows from PL/SQL functions that behave like tables
+
+How They Work:
+1.You define a function that returns a TABLE type.
+2.The function processes and returns rows in a streaming ("pipelined") fashion.
+3.Oracle can start consuming rows as they're produced—no need to wait for all processing to finish.
+
+CREATE OR REPLACE TYPE my_row AS OBJECT (
+   id NUMBER,
+   name VARCHAR2(100)
+);
+
+CREATE OR REPLACE TYPE my_table AS TABLE OF my_row;
+
+CREATE OR REPLACE FUNCTION get_data_pipe RETURN my_table PIPELINED IS
+BEGIN
+   PIPE ROW (my_row(1, 'Alice'));
+   PIPE ROW (my_row(2, 'Bob'));
+   RETURN;
+END;
+
+Then query like:
+SELECT * FROM TABLE(get_data_pipe);
+
+⚡ Parallel DML (PDML)
+Ideal for speeding up large insert/update/delete operations.
+Use Cases:
+1.Bulk data loads
+2.Partition-level updates/deletes
+3.Operations on very large tables
+
+How to Enable It:
+Make sure the session allows PDML:
+ALTER SESSION ENABLE PARALLEL DML;
+
+Then you run statements like:
+INSERT /*+ parallel(table_name, 4) */ INTO table_name SELECT * FROM source_table;
+
+
+Create a job using DBMS_SCHEDULER that runs a PL/SQL procedure daily at midnight.
+BEGIN
+  DBMS_SCHEDULER.create_job (
+    job_name        => 'my_daily_job',
+    job_type        => 'STORED_PROCEDURE',
+    job_action      => 'MY_SCHEMA.MY_PROC',
+    start_date      => TRUNC(SYSDATE + 1),  -- starts tomorrow at midnight
+    repeat_interval => 'FREQ=DAILY;BYHOUR=0;BYMINUTE=0;BYSECOND=0',
+    enabled         => TRUE
+  );
+END;
+/
+
+Assume your procedure is named MY_SCHEMA.MY_PROC. The job will kick off daily at 00:00 (midnight).
+job_name: A unique name for the scheduler job.
+job_type: 'STORED_PROCEDURE' tells Oracle the job is executing a PL/SQL proc.
+job_action: The fully qualified name of your procedure.
+start_date: Using TRUNC(SYSDATE + 1) ensures the job starts at midnight tomorrow.
+repeat_interval: Thenabled: Set to TRUE to activate the job immediately.
+is uses calendaring syntax to run daily at 00:00:00.
+enabled: Set to TRUE to activate the job immediately.
+
+
+How would you log ETL job runs and error messages to a custom log table?
+
+🧱 Step 1: Create a Log Table
+CREATE TABLE etl_job_log (
+  job_id         NUMBER GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
+  job_name       VARCHAR2(100),
+  start_time     TIMESTAMP,
+  end_time       TIMESTAMP,
+  status         VARCHAR2(20),
+  error_message  VARCHAR2(4000)
+);
+
+⚙️ Step 2: Update Logging from Your Procedure
+DECLARE
+  v_start_time   TIMESTAMP := SYSTIMESTAMP;
+  v_end_time     TIMESTAMP;
+  v_status       VARCHAR2(20);
+  v_error_msg    VARCHAR2(4000);
+BEGIN
+  -- Your ETL logic here
+  -- Example: MERGE/INSERT/DELETE etc.
+
+  v_status := 'SUCCESS';
+
+EXCEPTION
+  WHEN OTHERS THEN
+    v_status    := 'FAILURE';
+    v_error_msg := SQLERRM;
+END;
+
+-- Log the result
+BEGIN
+  v_end_time := SYSTIMESTAMP;
+
+  INSERT INTO etl_job_log (
+    job_name, start_time, end_time, status, error_message
+  )
+  VALUES (
+    'DAILY_ETL_RUN', v_start_time, v_end_time, v_status, v_error_msg
+  );
+END;
+
+Write a script to monitor job status using DBA_SCHEDULER_JOB_RUN_DETAILS.
+
+🧪 Sample Monitoring Script
+This script lists recent job executions, including status and failure reasons:
+SET PAGESIZE 100
+SET LINESIZE 200
+COLUMN JOB_NAME FORMAT A30
+COLUMN STATUS FORMAT A15
+COLUMN ERROR# FORMAT A6
+COLUMN ACTUAL_START_DATE FORMAT A25
+COLUMN RUN_DURATION FORMAT A20
+
+SELECT
+  JOB_NAME,
+  STATUS,
+  ERROR#,
+  ACTUAL_START_DATE,
+  RUN_DURATION,
+  ADDITIONAL_INFO
+FROM
+  DBA_SCHEDULER_JOB_RUN_DETAILS
+WHERE
+  JOB_NAME = 'MY_DAILY_JOB'  -- Replace with your job name
+ORDER BY
+  ACTUAL_START_DATE DESC;
+
+📌 Optional Enhancements
+Want to make this script more powerful? Consider:
+AND ACTUAL_START_DATE > SYSDATE - 7
+
+Highlighting failed runs only:
+AND STATUS != 'SUCCEEDED'
+
+How would you send an email alert when a job fails? Show the code using UTL_MAIL or UTL_SMTP.
+
+✅ Option 1: Using UTL_MAIL (Recommended for Simplicity)
+Make sure:
+UTL_MAIL is installed: Run @?/rdbms/admin/utlmail.sql and @?/rdbms/admin/prvtmail.plb if needed.
+
+SMTP is configured:
+ALTER SYSTEM SET smtp_out_server = 'smtp.yourdomain.com';
+
+Example Procedure:
+CREATE OR REPLACE PROCEDURE send_failure_mail (
+  p_job_name VARCHAR2,
+  p_error_msg VARCHAR2
+) AS
+BEGIN
+  UTL_MAIL.send(
+    sender     => 'alert@yourdomain.com',
+    recipients => 'admin@yourdomain.com',
+    subject    => 'Job Failure Alert: ' || p_job_name,
+    message    => 'Job "' || p_job_name || '" failed with error: ' || p_error_msg
+  );
+END;
+/
+
+🧵 Option 2: Using UTL_SMTP (Manual Email Construction)
+More control—but more code. Configure SMTP similarly.
+Example Procedure:
+CREATE OR REPLACE PROCEDURE send_failure_smtp (
+  p_job_name VARCHAR2,
+  p_error_msg VARCHAR2
+) AS
+  c UTL_SMTP.connection;
+BEGIN
+  c := UTL_SMTP.open_connection('smtp.yourdomain.com', 25);
+  UTL_SMTP.helo(c, 'yourdomain.com');
+  UTL_SMTP.mail(c, 'alert@yourdomain.com');
+  UTL_SMTP.rcpt(c, 'admin@yourdomain.com');
+  UTL_SMTP.open_data(c);
+  UTL_SMTP.write_data(c,
+    'Subject: Job Failure Alert: ' || p_job_name || CHR(13) || CHR(10) ||
+    'Job "' || p_job_name || '" failed with error: ' || p_error_msg || CHR(13) || CHR(10)
+  );
+  UTL_SMTP.close_data(c);
+  UTL_SMTP.quit(c);
+END;
+/
+
+🧠 How to Trigger These Alerts
+You can call one of these procedures from an EXCEPTION block in your ETL or job wrapper:
+EXCEPTION
+  WHEN OTHERS THEN
+    send_failure_mail('DAILY_ETL_JOB', SQLERRM);
+
+How do you ensure that a dependent job runs only after the previous job succeeds?
+
+In Oracle, you can ensure that a dependent job runs only after a previous job succeeds by using the 
+DBMS_SCHEDULER package and defining job chains with step dependencies and success conditions.
+
+🔗 Using Job Chains in Oracle
+
+Oracle's job chains allow you to define a sequence of steps with conditional logic. Here's how to set it up:
+🛠 Steps to Configure
+1.Create a Chain: Define a named chain using DBMS_SCHEDULER.CREATE_CHAIN.
+2.Add Steps: Use DBMS_SCHEDULER.DEFINE_CHAIN_STEP to add jobs or procedures as steps.
+3.Set Rules: Use DBMS_SCHEDULER.DEFINE_CHAIN_RULE to specify that a step should run only if the previous one succeeds.
+
+BEGIN
+  DBMS_SCHEDULER.CREATE_CHAIN(chain_name => 'my_chain');
+
+  DBMS_SCHEDULER.DEFINE_CHAIN_STEP(chain_name => 'my_chain', step_name => 'step1', program_name => 'prog1');
+  DBMS_SCHEDULER.DEFINE_CHAIN_STEP(chain_name => 'my_chain', step_name => 'step2', program_name => 'prog2');
+
+  DBMS_SCHEDULER.DEFINE_CHAIN_RULE(
+    chain_name => 'my_chain',
+    condition  => 'step1 SUCCEEDED',
+    action     => 'START step2',
+    rule_name  => 'rule1'
+  );
+
+  DBMS_SCHEDULER.ENABLE('my_chain');
+END;
+
+Data in the target table is incorrect after load. How do you debug and fix it?
+🧪 Step-by-Step Debugging Process
+1.Validate Source Data
+*Check for format mismatches (e.g. date formats like dd/mm/yyyy vs MM/dd/yyyy)
+*Ensure numeric fields (like salary) don’t contain invalid values (e.g. negative numbers)
+
+2.Review Transformation Logic
+*Inspect any SQL or ETL logic used during the load
+*Confirm that data type conversions are handled correctly
+
+3.Enable Error Logging
+*Use Oracle’s DBMS_ERRLOG package to capture row-level errors during INSERT or MERGE
+*Create an error log table to store failed rows with diagnostic info
+
+BEGIN
+  DBMS_ERRLOG.CREATE_ERROR_LOG(dml_table_name => 'target_table');
+END;
+
+INSERT INTO target_table
+SELECT * FROM source_table
+LOG ERRORS INTO err$_target_table REJECT LIMIT UNLIMITED;
+
+4.Analyze the Error Table
+*Review columns like ORA_ERR_MESG$ and ORA_ERR_TAG$ to understand why rows failed
+*Use this info to fix source data or adjust transformation logic
+
+5.Use Constraints and Triggers
+*Add constraints (e.g. CHECK (salary > 0)) to prevent bad data
+*Use triggers to log or correct data anomalies during load
+
+6.Leverage Diagnostic Tools
+Use Oracle’s Fault Diagnosability Infrastructure and Enterprise Manager Support Workbench for deeper analysis
+
+
+An ETL job failed in production due to a missing column in the source. What would be your immediate steps?
+🧭 Immediate Steps to Debug & Fix
+1.Review the Error Logs
+*Check the ETL tool logs (e.g., Oracle Data Integrator, Informatica, etc.) for the exact error message.
+*Identify which column is missing and in which source object.
+2.Validate Source Schema
+*Compare the current source table structure with the expected schema.
+*Use ALL_TAB_COLUMNS or DBA_TAB_COLUMNS to inspect column metadata:
+SELECT column_name FROM all_tab_columns WHERE table_name = 'SOURCE_TABLE';
+3.Check for Recent Changes
+*Confirm if the source schema was altered (e.g., column dropped or renamed).
+*Coordinate with upstream teams to understand if the change was intentional or accidental.
+4.Update ETL Mapping or Source
+*If the column is no longer needed, modify the ETL mapping to exclude it.
+*If the column is required, request the source team to restore it or adjust the ETL to fetch from an alternate source.
+5.Test in Lower Environment
+*Replicate the fix in a dev/test environment.
+*Validate data integrity and job success before deploying to production.
+6.Implement Schema Validation
+*Add pre-checks in your ETL workflow to validate source schema before execution.
+*Use metadata comparison scripts or automated schema diff tools.
+7.Document the Incident
+*Record the root cause, resolution steps, and preventive measures.
+*Update your change management or incident tracking system.
+
+A scheduled job didn’t run at its scheduled time. How do you investigate?
+✅ How to Investigate — Step-by-Step
+🔹 1. Check the Job’s Current State
+
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+create or replace function f1
+return sys_refcursor 
+is
+c1 sys_refcursor;
+BEGIN
+  open c1 for select name from rani;
+  return c1;
+end;
+
+DECLARE
+c1 sys_refcursor;
+x1 rani.name%type;
+BEGIN
+    c1:=f1;
+    LOOP
+        fetch c1 into x1;
+        exit when c1%notfound;
+        dbms_output.put_line('data is in'||x1);
+    end loop;
+end;
+
+
+    select f1(5) from dual;
+
+create or replace function f1
+return sys_refcursor
+is
+c1 sys_refcursor;
+BEGIN
+    open c1 for select name from rani;
+    return c1;
+end;
+
+
+declare
+c1 sys_refcursor;
+n1 rani.name%type;
+BEGIN
+    c1:=f1;
+    loop
+        fetch c1 into n1;
+        exit when c1%notfound;
+        dbms_output.put_line('data is in'||n1);
+    end loop;
+end;
+
+create or replace function f1(sal in number)
+return NUMBER
+is
+n1 number(10):=1;
+BEGIN
+    if sal between 10000 and 20000 THEN
+    n1:=n1*0.10;
+    elsif sal between 20001 and 30000 THEN
+    n1:=n1*0.20;
+    elsif sal between 30001 and 40000 THEN
+    n1:=n1*0.30;
+    elsif sal between 40001 and 50000 THEN
+    n1:=n1*0.40;
+   else
+   n1:=1;
+ end if;
+ return n1;
+end;
+
+select id,name,sal,f1(69900) from rani;
+
+create or replace function f1
+return varchar2
+is
+cursor c1 is select * from rani where id<=7;
+pragma autonomous_transaction;
+BEGIN
+    for i in c1
+    loop
+        update rani set sal=sal+10 where id=i.id;
+            commit;
+    end loop;
+   return'number are updated';
+end;
+
+select f1() from dual;
+
+select * from rani order by id;
+
+create or replace function f1
+return VARCHAR2
+is
+cursor c1 is select * from rani where id<=2;
+pragma autonomous_transaction;
+BEGIN
+    for i in c1
+    loop
+        delete from rani where i.id=id;
+        commit;
+    end loop;
+    return 'rows are deleted';
+end;
+
+select f1() from dual;
+
+select * from rani
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+🔹 25. For each department, list number of employees only if that number is greater than company average.
+SELECT department_id, COUNT(*) AS num_employees
+FROM employees
+GROUP BY department_id
+HAVING COUNT(*) > (
+    SELECT AVG(dept_count)
+    FROM (
+        SELECT department_id, COUNT(*) AS dept_count
+        FROM employees
+        GROUP BY department_id
+    )
+);
+
+🔹 24. List employees who joined on the same date as someone else.
+SELECT e1.employee_id, e1.name, e1.join_date
+FROM employees e1
+JOIN employees e2
+  ON e1.join_date = e2.join_date
+ AND e1.employee_id <> e2.employee_id;
+
+🔹 23. Find the department name that has the highest total salary expense.
+SELECT d.department_name
+FROM departments d
+JOIN employees e ON d.department_id = e.department_id
+GROUP BY d.department_name
+HAVING SUM(e.salary) = (
+    SELECT MAX(total_salary)
+    FROM (
+        SELECT department_id, SUM(salary) AS total_salary
+        FROM employees
+        GROUP BY department_id
+    )
+);
+
+🔹 22. Find top 3 highest paid employees in the company using subquery.
+🔹 21. Show employees whose salary is the same as someone else in the same department.
+SELECT e1.employee_id, e1.name, e1.salary, e1.department_id
+FROM employees e1
+JOIN employees e2
+  ON e1.department_id = e2.department_id
+ AND e1.salary = e2.salary
+ AND e1.employee_id <> e2.employee_id;
+ or 
+
+SELECT employee_id, name, salary, department_id
+FROM (
+    SELECT employee_id, name, salary, department_id,
+           COUNT(*) OVER (PARTITION BY department_id, salary) AS salary_count
+    FROM employees
+)
+WHERE salary_count > 1;
+
+🔹 19. List all departments with average salary greater than company average.
+
+SELECT department_id, AVG(salary) AS avg_salary
+FROM employees
+GROUP BY department_id
+HAVING AVG(salary) > (
+    SELECT AVG(salary) FROM employees
+);
+
+🔹 18. List employees whose salary is within 10% of the highest salary.
+SELECT *
+FROM employees
+WHERE salary >= (
+    SELECT MAX(salary) * 0.9
+    FROM employees
+);
+
+🔹 17. Find the job title(s) with the fewest number of employees.
+SELECT job_id, COUNT(*) AS employee_count
+FROM employees
+GROUP BY job_id
+HAVING COUNT(*) = (
+    SELECT MIN(job_count)
+    FROM (
+        SELECT COUNT(*) AS job_count
+        FROM employees
+        GROUP BY job_id
+    )
+);
+
+🔹 16. List employees hired before the average hire date of their department.   
+SELECT e.employee_id, e.first_name, e.last_name, e.department_id, e.hire_date
+FROM employees e
+WHERE e.hire_date < (
+    SELECT AVG(hire_date)
+    FROM employees
+    WHERE department_id = e.department_id
+);
+
+🔹 15. Find customers who placed more than the average number of orders.
+SELECT customer_id, COUNT(*) AS order_count
+FROM orders
+GROUP BY customer_id
+HAVING COUNT(*) > (
+    SELECT AVG(order_count)
+    FROM (
+        SELECT COUNT(*) AS order_count
+        FROM orders
+        GROUP BY customer_id
+    )
+);
+
+🔹 12. Find employees who earn more than their manager. (Self-join + subquery)
+🔹 11. Find employees whose salary is equal to the maximum salary in the company.
+SELECT employee_id, first_name, last_name, salary 
+FROM employees
+WHERE salary = (
+    SELECT MAX(salary)
+    FROM employees
+);
+
+🔧 2. Update salaries of employees in departments where the average salary is below 50,000.
+UPDATE employees e
+SET e.salary = e.salary * 1.10  -- Example: increase by 10%
+WHERE e.department_id IN (
+    SELECT department_id
+    FROM employees
+    GROUP BY department_id
+    HAVING AVG(salary) < 50000
+);
+
+🔧 3. Delete employees who earn less than the minimum salary in department 10.
+DELETE FROM employees
+WHERE salary < (
+    SELECT MIN(salary)
+    FROM employees
+    WHERE department_id = 10
+)
+AND department_id != 10;
+
+🔧 7. Use a subquery in the FROM clause to get average salary per department.
+SELECT dept_avg.department_id, dept_avg.avg_salary
+FROM (
+    SELECT department_id, AVG(salary) AS avg_salary
+    FROM employees
+    GROUP BY department_id
+) dept_avg;
+
+ 
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Q 1: You are using FORALL to perform bulk inserts. How would you capture and log individual errors without stopping the entire operation?
+:-Use the SAVE EXCEPTIONS clause with FORALL, and then handle exceptions using SQL%BULK_EXCEPTIONS.
+BEGIN
+   FORALL i IN indices SAVE EXCEPTIONS
+      INSERT INTO target_table VALUES (data_array(i));
+EXCEPTION
+   WHEN OTHERS THEN
+      FOR i IN 1 .. SQL%BULK_EXCEPTIONS.COUNT LOOP
+         INSERT INTO error_log (
+            error_index, error_code, error_message
+         ) VALUES (
+            SQL%BULK_EXCEPTIONS(i).ERROR_INDEX,
+            SQL%BULK_EXCEPTIONS(i).ERROR_CODE,
+            SQLERRM(-SQL%BULK_EXCEPTIONS(i).ERROR_CODE)
+         );
+      END LOOP;
+END;
+
+
+Q 2: You have a cursor that fetches thousands of rows. How would you optimize memory usage and performance?
+:-Use explicit cursors with LIMIT clause in a loop to fetch rows in batches.
+
+DECLARE
+   CURSOR c_data IS SELECT * FROM large_table;
+   TYPE t_data IS TABLE OF large_table%ROWTYPE;
+   v_data t_data;
+BEGIN
+   OPEN c_data;
+   LOOP
+      FETCH c_data BULK COLLECT INTO v_data LIMIT 1000;
+      EXIT WHEN v_data.COUNT = 0;
+
+      FOR i IN 1 .. v_data.COUNT LOOP
+         -- Process each row
+      END LOOP;
+   END LOOP;
+   CLOSE c_data;
+END;
+
+Q 3: A stored procedure is running slowly. What steps would you take to identify and fix the issue?
+:-Use DBMS_PROFILER or DBMS_HPROF to profile the procedure,Check for unnecessary loops, context switches between SQL and PL/SQL,
+Use bulk operations (FORALL, BULK COLLECT) where applicable,Ensure indexes are used properly in queries,
+Avoid implicit conversions and functions in WHERE clauses.
+
+
+Q 4: You get a mutating table error when updating a table inside its own row-level trigger. How do you resolve it?
+:-Use compound triggers (available from Oracle 11g onwards),Or, 
+move the logic to an AFTER STATEMENT trigger and use a temporary table or collection to store row-level data.
+
+
+Q 5: You need to execute a query where the table name is passed as a parameter. How would you do this securely?
+:-Use EXECUTE IMMEDIATE with bind variables to avoid SQL injection.
+
+PROCEDURE fetch_data(p_table_name IN VARCHAR2) IS
+   v_sql VARCHAR2(1000);
+   v_count NUMBER;
+BEGIN
+   v_sql := 'SELECT COUNT(*) FROM ' || DBMS_ASSERT.SIMPLE_SQL_NAME(p_table_name);
+   EXECUTE IMMEDIATE v_sql INTO v_count;
+   DBMS_OUTPUT.PUT_LINE('Row count: ' || v_count);
+END;
+
+
+Q 6: How would you ensure data consistency when multiple sessions are updating the same data?
+:-Use SELECT FOR UPDATE to lock rows,Implement optimistic locking using version numbers or timestamps,
+Use serialization logic in procedures to control access.
+
+
+Q 7: How would you track changes made to a table (INSERT, UPDATE, DELETE)?
+:-Create AFTER triggers for each DML operation,Log changes into an audit table with timestamp, user, and old/new values.
+
+Q 8: You need to reuse a validation logic across multiple procedures. What’s the best approach?
+:-Create a PL/SQL function or package procedure,Centralize logic in a utility package for maintainability.
+
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+In a students table with class_id and score, calculate the percentile rank of each student within their class.
+:-SELECT 
+  class_id,
+  student_id,
+  score,
+  PERCENT_RANK() OVER (PARTITION BY class_id ORDER BY score DESC) AS percentile_rank
+FROM students;
+
+
+📊 What Is Percentile Rank?
+:-Percentile Rank is a statistical measure that shows the relative standing of a value within a group. 
+It tells you what percentage of values fall below a given value.
+
+The percentile rank of student C (score 85) tells us what percentage of students scored less than or equal to 85.
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++Manageral++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+1)"How do you approach debugging a complex PL/SQL procedure?"
+1.Understand the Business Logic First
+  1.Before diving into code, I make sure I understand what the procedure is supposed to do.
+  2.I often refer to functional specs or talk to stakeholders to clarify expectations.
+2.Reproduce the Issue
+  1.I try to isolate the problem by reproducing it in a controlled environment.
+  2.If possible, I use test data that mimics the production scenario.
+3.Enable Logging and Instrumentation
+  1.I add debug logs using DBMS_OUTPUT.PUT_LINE or custom logging tables to trace execution flow.
+  2.This helps pinpoint where the logic breaks or unexpected values appear.
+4.Use Tools Like SQL Developer or TOAD
+  1.I leverage breakpoints, watches, and step-through debugging features.
+  2.These tools help me inspect variable states and control flow in real time.
+5.Check for Common Pitfalls
+  1.I look for unhandled exceptions, implicit conversions, cursor leaks, or bulk operations that might be slowing things down.
+  2.I also verify that indexes and execution plans are optimal if performance is a concern.
+6.Review Dependencies    
+  1.I check if the procedure calls other packages, functions, or triggers that might be contributing to the issue.
+  2.Dependency analysis helps avoid chasing symptoms instead of root causes.
+7.Version Control & Change History
+  1.I compare the current version with previous stable versions to identify what changed.
+  2.This often leads directly to the culprit.
+8.Peer Review
+  1.Sometimes a fresh pair of eyes helps. I’m always open to collaborative debugging.
+
+2)"What steps do you take before deploying a critical database change?"
+1. Understand the Change
+   1.Review the business impact and technical scope.
+   2.Identify affected components: tables, views, procedures, triggers, jobs, etc.
+   3.Assess whether the change is backward-compatible.
+2. Stakeholder Communication
+   1.Notify relevant teams: developers, DBAs, QA, business users. 
+   2.Schedule deployment during a low-traffic window if possible.
+   3.Document the change and its rationale.
+3. Code Review & Validation
+   1.Peer review the SQL scripts or PL/SQL code.
+   2.Validate syntax and logic using a development or staging environment.
+   3.Ensure naming conventions and standards are followed.
+4. Impact Analysis
+   1.Use tools or queries to check object dependencies (USER_DEPENDENCIES, DBA_DEPENDENCIES).
+   2.Estimate performance impact with EXPLAIN PLAN or SQL Tuning Advisor.
+   3.Check for locking or blocking risks.
+5. Backup & Recovery Plan
+   1.Take a full backup of the database or affected objects.
+   2.Ensure point-in-time recovery is possible.
+   3.Prepare rollback scripts or contingency plans.
+6. Testing in a Staging Environment
+   1.Replicate the change in a staging environment that mirrors production.
+   2.Run functional tests, performance tests, and integration tests.
+   3.Validate data integrity and application behavior.
+7. Version Control & Change Management
+   1.Store scripts in a version-controlled repository (e.g., Git).
+   2.Tag the release and maintain a changelog.  
+   3.Use a ticketing system to track approvals and history.
+8. Deployment Plan
+   1.Create a step-by-step deployment checklist.
+   2.Include pre-checks, execution steps, post-deployment validation, and rollback instructions.
+   3.Assign roles and responsibilities for each step.
+9. Monitoring Setup
+   1.Enable monitoring for performance metrics, error logs, and alerts.
+   2.Use tools like Oracle Enterprise Manager, Prometheus, or custom scripts.
+10. Post-Deployment Validation
+   1.Verify schema changes, data integrity, and application functionality.
+   2.Confirm that scheduled jobs, triggers, and procedures are working as expected.
+   3.Communicate success or issues to stakeholders.
+
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+🧠 1. Complex Business Logic
+
+Challenge:
+Insurance products involve intricate rules—premium calculations, policy validations, claim eligibility, 
+and more. These rules vary by region, product type, and customer profile.
+Fix:
+1.Modularize Code: Break logic into reusable procedures and functions.
+2.Use Packages: Group related procedures/functions to improve organization and performance.
+3.Maintain Rule Tables: Store dynamic rules in database tables and use PL/SQL to interpret them, making updates easier without code changes.
+
+🔄 2. Frequent Regulatory Changes
+Challenge:
+Insurance regulations change often (e.g., tax rules, coverage limits), requiring frequent code updates.
+Fix:
+1.Parameterize Logic: Avoid hardcoding values—use configuration tables.
+2.Version Control: Maintain versioned packages or procedures to track changes.
+
+3. Data Volume and Performance
+Insurance systems handle millions of policies, claims, and customer records.
+Challenge: Slow queries, long-running batch jobs, and performance bottlenecks.
+Fix:
+1.Use bulk processing (FORALL, BULK COLLECT) to reduce context switches.
+2.Optimize queries with indexes, partitioning, and materialized views.
+3.Monitor and tune using Oracle AWR reports and SQL Trace.
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+suppose you have emp table with column of cadidate_type and sal and You have a budget of 100,000. You must hire at least 2 seniors and 2 juniors. 
+Find the combination that meets the quota and stays within budget....using this subquery
+
+SELECT *
+FROM (
+    SELECT 
+        s1.Name AS Senior1,
+        s2.Name AS Senior2,
+        j1.Name AS Junior1,
+        j2.Name AS Junior2,
+        s1.Salary + s2.Salary + j1.Salary + j2.Salary AS TotalCost
+    FROM 
+        Candidates s1,
+        Candidates s2,
+        Candidates j1,
+        Candidates j2
+    WHERE 
+        s1.Role = 'Senior' AND
+        s2.Role = 'Senior' AND
+        s1.Name <> s2.Name AND
+        j1.Role = 'Junior' AND
+        j2.Role = 'Junior' AND
+        j1.Name <> j2.Name
+) sub
+WHERE sub.TotalCost <= 100000;
+
+
+suppose you have emp table with column of cadidate_type and sal and You want to hire only juniors and 
+maximize the number of hires within a budget of 20,000. Write a query to get the count....help in oracle only
+
+:-select count(*) from(select sal,sum(sal) over(order by sal) 
+r from k_int where cat_type='junior')
+where r<=20000; 
+
+What is the minimum total salary required to hire 3 senior candidates?......help in orcale sql
+:-SELECT SUM(salary) AS min_total_salary
+FROM (
+  SELECT salary
+  FROM employees
+  WHERE job_title = 'Senior'
+  ORDER BY salary ASC
+)
+WHERE ROWNUM <= 3;
+
+
+🔹 8. Find the department with the highest total salary.
+SELECT department_id
+FROM (
+    SELECT department_id, SUM(salary) AS total_salary
+    FROM employees
+    GROUP BY department_id
+) dept_salary
+WHERE total_salary = (
+    SELECT MAX(SUM(salary))
+    FROM employees
+    GROUP BY department_id
+);
+
+🔹 13. Find employees who have changed departments at least once.
+SELECT DISTINCT employee_id
+FROM job_history
+WHERE department_id IS NOT NULL;
+
+
+🔹 33. List employees who earn less than the average of their department but more than the minimum salary in the company.
+SELECT employee_id, name, salary, department_id
+FROM employees e
+WHERE salary < (
+    SELECT AVG(salary)
+    FROM employees
+    WHERE department_id = e.department_id
+)
+AND salary > (
+    SELECT MIN(salary)
+    FROM employees
+);
+
+🔹 39. Get all employees whose job ID appears only once in the employee table.
+SELECT employee_id, name, job_id
+FROM employees e
+WHERE job_id IN (
+    SELECT job_id
+    FROM employees
+    GROUP BY job_id
+    HAVING COUNT(*) = 1
+);
+
+🔹 40. Find departments where the highest salary is more than double the lowest salary.
+SELECT department_id
+FROM (
+    SELECT department_id, MAX(salary) AS max_sal, MIN(salary) AS min_sal
+    FROM employees
+    GROUP BY department_id
+)
+WHERE max_sal > 2 * min_sal;
+
+
+
+🔹 35. Find employees who share both department and job role with at least one other employee.
+SELECT employee_id, name, department_id, job_id
+FROM employees e1
+WHERE EXISTS (
+    SELECT 1
+    FROM employees e2
+    WHERE e1.employee_id <> e2.employee_id
+    AND e1.department_id = e2.department_id
+    AND e1.job_id = e2.job_id
+);
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Design a package to encapsulate employee operations (add, update, delete).
+
+
+create or replace package pk1
+is
+procedure add_rani(
+    id number,
+    name varchar2,
+    sal number
+);
+procedure update_rani(
+    id number,
+    name varchar2,
+    sal number
+);
+procedure delete_rani(
+    id number
+);
+end;
+
+create or replace package body pk1
+is
+procedure add_rani(
+    id number,
+    name varchar2,
+    sal number
+)
+is
+BEGIN
+    insert into rani(id,name,sal) 
+    values(7,'kalyani',34500);
+    exception
+    when others then
+     dbms_output.put_line('data is add'||sqlerrm);
+end;
+
+procedure update_rani(
+    id number,
+    name varchar2,
+    sal number
+)
+is
+begin
+ update rani set id=10,
+                 name='ramya',
+                 sal=45600 where id=1;
+        exception
+        when others then
+         dbms_output.put_line('error is in updated'||sqlerrm);
+    end;
+procedure delete_rani(
+    id number
+)
+is
+begin
+delete from rani where id=1;
+exception 
+  when others then
+    dbms_output.put_line('data is not deleted'||sqlerrm);
+end;
+end;
+
++++++++++++++++++++++++++++++++++++++++++++
+Update each employee’s bonus based on the average performance rating of their team....help in orcale
+UPDATE EMPLOYEES E
+SET BONUS = CASE
+              WHEN (SELECT AVG(PERFORMANCE)
+                    FROM EMPLOYEES
+                    WHERE TEAM_ID = E.TEAM_ID) >= 90 THEN 1000
+              WHEN (SELECT AVG(PERFORMANCE)
+                    FROM EMPLOYEES
+                    WHERE TEAM_ID = E.TEAM_ID) >= 80 THEN 800
+              ELSE 500
+            END;
+
+
+Find customers who placed more orders than the average number of orders per customer.
+SELECT CUSTOMER_ID
+FROM (
+  SELECT CUSTOMER_ID, COUNT(*) AS ORDER_COUNT
+  FROM ORDERS
+  GROUP BY CUSTOMER_ID
+)
+WHERE ORDER_COUNT > (
+  SELECT AVG(CNT)
+  FROM (
+    SELECT COUNT(*) AS CNT
+    FROM ORDERS
+    GROUP BY CUSTOMER_ID
+  )
+);
+
+Fetch the top-selling product in each category using a subquery with ROWNUM or analytic functions.
+SELECT *
+FROM (
+  SELECT P.CATEGORY_ID,
+         P.PRODUCT_ID,
+         P.PRODUCT_NAME,
+         SUM(S.QUANTITY) AS TOTAL_SOLD,
+         ROW_NUMBER() OVER (PARTITION BY P.CATEGORY_ID ORDER BY SUM(S.QUANTITY) DESC) AS RN
+  FROM PRODUCTS P
+  JOIN SALES S ON P.PRODUCT_ID = S.PRODUCT_ID
+  GROUP BY P.CATEGORY_ID, P.PRODUCT_ID, P.PRODUCT_NAME
+)
+WHERE RN = 1;
+
+
+Select employee details along with their manager’s name using a scalar subquery.
+SELECT 
+  E.EMP_ID,
+  E.EMP_NAME,
+  E.MANAGER_ID,
+  (SELECT M.EMP_NAME 
+   FROM EMPLOYEES M 
+   WHERE M.EMP_ID = E.MANAGER_ID) AS MANAGER_NAME
+FROM EMPLOYEES E;
+
+
+Write a query to show each product with its latest sale date using an inline subquery.
+SELECT D.DEPT_ID,
+       D.DEPT_NAME,
+       (SELECT COUNT(*) 
+        FROM EMPLOYEES E 
+        WHERE E.DEPT_ID = D.DEPT_ID) AS EMP_COUNT
+FROM DEPARTMENTS D;
+
+Update employee salaries to match the average salary of their job role using a subquery.
+UPDATE EMPLOYEES E
+SET SALARY = (
+  SELECT ROUND(AVG(SALARY), 2)
+  FROM EMPLOYEES
+  WHERE JOB_ID = E.JOB_ID
+);
+
+Insert into a summary table using data derived from a subquery that aggregates monthly sales.
+INSERT INTO MONTHLY_SALES_SUMMARY (SALE_MONTH, PRODUCT_ID, TOTAL_QUANTITY, TOTAL_AMOUNT)
+SELECT 
+  TRUNC(SALE_DATE, 'MM') AS SALE_MONTH,
+  PRODUCT_ID,
+  SUM(QUANTITY) AS TOTAL_QUANTITY,
+  SUM(AMOUNT) AS TOTAL_AMOUNT
+FROM SALES
+GROUP BY TRUNC(SALE_DATE, 'MM'), PRODUCT_ID;
+
+Delete rows from a table where the ID exists in a subquery result from another table.
+DELETE FROM ORDERS
+WHERE CUSTOMER_ID IN (
+  SELECT CUSTOMER_ID
+  FROM CUSTOMERS_TO_DELETE
+);
+
+Select orders that contain products from a specific category using EXISTS.
+SELECT *
+FROM ORDERS O
+WHERE EXISTS (
+  SELECT 1
+  FROM PRODUCTS P
+  WHERE P.PRODUCT_ID = O.PRODUCT_ID
+    AND P.CATEGORY_ID = 10
+);
+
+
+How do you write a procedure that dynamically builds and executes SQL based on input parameters?.....help in oracle sql
+
++++++++++++++++++++++++++++++++++
+What are some methods you’ve used to optimize slow-performing PL/SQL code?
+Expectation: Experience with EXPLAIN PLAN, indexes, avoiding context switches, using bind variables, etc.
+
+When would you use a cursor and when would you avoid it?
+✅ When to Use a Cursor
+🔄 Iterative Logic
+You need to perform complex logic on each row individually.
+🧠 Conditional Updates or Inserts
+Logic depends on multiple conditions or lookups per row.
+🧵 Dynamic Control
+You want fine-grained control over the flow — pause, skip, or exit based on row data.
+
+🚫 When to Avoid a Cursor
+Avoid cursors when set-based operations can do the job more efficiently:
+⚡ Bulk Updates or Inserts
+Use UPDATE, INSERT, or MERGE with WHERE clauses — they’re faster and cleaner.
+🧹 Simple Transformations
+If you're just changing a column value based on a condition, no need for row-by-row logic.
+🧠 Performance-Sensitive Code
+Cursors can be slower and consume more memory — especially with large datasets.
+
+
+How would you write a PL/SQL program to detect and remove duplicate records from a table based on multiple columns?
+
+DECLARE
+    CURSOR dup_cursor IS
+        SELECT employee_id
+        FROM (
+            SELECT employee_id,
+                   ROW_NUMBER() OVER (
+                       PARTITION BY first_name, last_name, email
+                       ORDER BY employee_id
+                   ) AS rn
+            FROM employee
+        )
+        WHERE rn > 1;
+
+BEGIN
+    FOR rec IN dup_cursor LOOP
+        DELETE FROM employee
+        WHERE employee_id = rec.employee_id;
+    END LOOP;
+
+    COMMIT;
+
+    DBMS_OUTPUT.PUT_LINE('Duplicate records removed based on first_name, last_name, and email.');
+EXCEPTION
+    WHEN OTHERS THEN
+        DBMS_OUTPUT.PUT_LINE('Error: ' || SQLERRM);
+        ROLLBACK;
+END;
+
+Explain how you manage dependencies and version control in large PL/SQL packages....help in oracle sql
+🧩 Managing Dependencies in Large PL/SQL Packages
+1. Modular Design
+1.1Break large packages into logical submodules: e.g., employee_utils, salary_ops, audit_logger.
+1.2Use private procedures/functions for internal logic and expose only what's necessary via public spec.
+
+2. Dependency Mapping
+2.1Maintain a dependency matrix or use tools like DBMS_UTILITY.GET_DEPENDENCY to track which objects rely on others.
+2.2Use synonyms or views to abstract table dependencies when working across schemas.
+
+3. Forward Declaration
+3.1Declare procedures/functions in the package spec before using them in the body to avoid compilation errors.
+
+4. Avoid Circular Dependencies
+4.1 Refactor logic to eliminate mutual calls between packages.
+4.2 Use interface packages or ref tables to decouple logic.
+
+🗂 Version Control Strategies
+1. Source Control Integration
+1.1 Store all package specs and bodies in a Git repository or similar VCS.
+1.2 Use naming conventions like employee_pkg_v1.2.sql and commit messages like Fix salary calc for bonus edge case.
+
+2. Change Tracking
+Include a version header in each package:
+-- Package: employee_pkg
+-- Version: 1.2
+-- Last Modified: 04-Sep-2025
+-- Author: Mona
+-- Change Log:
+--   - Added bonus calculation
+--   - Optimized bulk salary update
+
+3. Deployment Scripts
+3.1Use automated scripts for deploying packages with rollback options.
+3.2Tag releases and maintain a changelog for each deployment.
+
+4. Unit Testing
+4.1 Create test packages or use frameworks like utPLSQL to validate changes before deployment.
+4.2 Include test cases for edge scenarios and performance benchmarks.
+
+
+How do you log errors in production PL/SQL code?
+1. Centralized Error Logging Procedure
+Create a reusable procedure to log errors into a dedicated table:
+CREATE TABLE error_log (
+    id             NUMBER GENERATED BY DEFAULT AS IDENTITY,
+    error_time     TIMESTAMP DEFAULT SYSTIMESTAMP,
+    module_name    VARCHAR2(100),
+    error_message  VARCHAR2(4000),
+    backtrace      VARCHAR2(4000),
+    user_context   VARCHAR2(100)
+);
+
+CREATE OR REPLACE PROCEDURE log_error (
+    p_module_name   IN VARCHAR2,
+    p_user_context  IN VARCHAR2
+)
+IS
+BEGIN
+    INSERT INTO error_log (
+        module_name,
+        error_message,
+        backtrace,
+        user_context
+    )
+    VALUES (
+        p_module_name,
+        SQLERRM,
+        DBMS_UTILITY.FORMAT_ERROR_BACKTRACE,
+        p_user_context
+    );
+    COMMIT;
+END;
+
+2. Use in Exception Blocks
+Wrap your production code with robust exception handling:
+BEGIN
+    -- Your main logic here
+EXCEPTION
+    WHEN OTHERS THEN
+        log_error('salary_update_pkg', 'user: HR_ADMIN');
+        ROLLBACK;
+END;
+
+3. Include Contextual Metadata
+Log useful details like:
+Module or procedure name
+User or session info (USER, SYS_CONTEXT)
+Input parameters (if relevant)
+Stack trace (DBMS_UTILITY.FORMAT_CALL_STACK for deeper tracing)
+
+4. Avoid Overlogging
+Don’t log expected business exceptions (e.g., “no data found” in optional lookups).
+Use severity levels if needed (INFO, WARN, ERROR).
+
+5. Monitor and Alert
+Set up scheduled jobs to review error_log entries.
+Integrate with external monitoring tools or email alerts for critical failures.
+
+
+
+📦 Real-World Scenarios
+Suppose a batch job fails halfway through. How would you ensure partial data does not corrupt the table?
+
+✅ Key Strategies to Prevent Partial Data Corruption
+1. Use Explicit Transactions
+Wrap your batch logic in a controlled transaction block:
+BEGIN
+    -- Step 1
+    INSERT INTO target_table ...;
+
+    -- Step 2
+    UPDATE target_table ...;
+
+    -- Step 3
+    DELETE FROM staging_table ...;
+
+    COMMIT;
+EXCEPTION
+    WHEN OTHERS THEN
+        ROLLBACK;
+        log_error('batch_job', 'Failure during batch execution');
+END;
+🔒 Why it works: If any step fails, ROLLBACK ensures none of the changes persist.
+
+2. Break into Atomic Units
+If the batch is large, break it into smaller, independently committed chunks:
+FOR rec IN batch_cursor LOOP
+    BEGIN
+        -- Process one record
+        INSERT INTO target_table VALUES (...);
+        COMMIT;
+    EXCEPTION
+        WHEN OTHERS THEN
+            log_error('batch_job', 'Failed for record: ' || rec.id);
+            ROLLBACK;
+    END;
+END LOOP;
+⚠️ Trade-off: You preserve good records, but may need reconciliation logic for failed ones.
+
+3. Use Temporary or Staging Tables
+1.Load data into a staging table first.
+2.Validate and process from staging to final table only if all checks pass.
+3.If anything fails, discard staging data.
+
+-- Step 1: Load into staging
+INSERT INTO staging_table VALUES (...);
+
+-- Step 2: Validate
+-- Step 3: Move to final table
+-- Step 4: Commit only if all succeed
+🧼 This isolates unverified data and protects your core tables.
+
+4. Audit and Logging
+1.Log every step and failure using a centralized error_log table.
+
+2.Include job ID, timestamp, failed record ID, and error message.
+
+
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++Real Scenarion Base Questions++++++++++++++++++++++++++++++++++++++++++++++++++++++
+❓ A batch job processes 1000 rows and fails midway. How would you ensure that partial updates don’t corrupt the data?
+1. Handling Partial Failures in Batch Jobs
+1.Discuss transaction control (COMMIT, SAVEPOINT, ROLLBACK).
+2.Error logging with EXCEPTION blocks.
+3.Possibly using autonomous transactions for logging errors.
+
+2. Tracking Changes in Critical Tables
+❓ How would you implement an audit trail to track all changes made to a table (INSERT, UPDATE, DELETE)?
+1.Use triggers (before/after row-level).
+2.Store changes in a separate audit table.
+3.Include fields like old_value, new_value, user, timestamp.
+
+3. Detecting and Removing Duplicates
+❓ How would you detect and remove duplicate records from a table based on specific business keys?
+1.Using ROWID, DENSE_RANK(), ROW_NUMBER().
+2.Handling performance for large datasets.
+
+4. Dynamic SQL for Flexible Business Logic
+❓ You are asked to write a procedure that can run a SQL query passed as input. How would you implement it?
+1.Use of EXECUTE IMMEDIATE (Dynamic SQL).
+2.Discuss potential SQL injection and binding variables.
+
+5. Conditional Trigger Firing
+❓ You need to prevent DELETEs on a table during business hours (9 AM to 6 PM). How would you handle this?
+1.Use a BEFORE DELETE trigger with time validation.
+2.Raise application error if condition fails.
+
+6. Real-Time Error Logging in Production
+❓ How do you handle unexpected errors in PL/SQL procedures in production?
+1.Use EXCEPTION blocks with custom error logging.
+2.Store errors in a log table using AUTONOMOUS_TRANSACTION.
+3.Include session info, parameters, error message, and stack trace.
+
+7. Bulk Data Processing
+❓ You're asked to update millions of records in a table. How would you do it efficiently?
+1.Use BULK COLLECT + FORALL with LIMIT.
+2.Minimize context switches between SQL and PL/SQL.
+3.Disable constraints/indexes if needed (with caution).
+
+8. Deadlocks and Locking Issues
+❓ How do you investigate and resolve locking or deadlock issues?
+1.Use DBA_BLOCKERS, DBA_WAITERS, or v$lock.
+2.Identify problematic sessions and code areas.
+3.Avoid by proper transaction control and row-level locking.
+
+9. Refactoring a Large, Hard-to-Maintain Package
+❓ You inherit a 10,000-line PL/SQL package with multiple responsibilities. How do you refactor it?
+1.Modularize into multiple packages/functions.
+2.Use naming conventions and documentation.
+3.Introduce logging and unit testing.
+
+10. Data Consistency Between Tables
+❓ You find that a child table has entries without corresponding parent records. What do you do?
+1.Write SQL to detect orphan records.
+2.Fix the referential integrity (possibly re-enable foreign keys).
+3.Add constraints to prevent future issues.
+
+11. Handling Concurrent Access
+❓ How do you prevent multiple users from processing the same record concurrently?
+1.Use SELECT FOR UPDATE to lock rows.
+2.Consider application-level flags (e.g., status = 'in progress').
+3.Add retry logic or queueing if needed.
+
+12. Deploying Code in Production
+❓ How do you safely deploy changes to PL/SQL packages in production?
+1.Use version control and deployment scripts.
+2.Apply changes during downtime or low-traffic periods.
+3.Include rollback scripts and test cases.
+
+13. Data Validation Before Insert/Update
+❓ How do you ensure that only valid data gets inserted into a table (e.g., business rules)?
+1.Use BEFORE INSERT/UPDATE triggers or validation procedures.
+2.Use check constraints if rules are simple.
+3.Consider using a staging table and validating in a procedure.
+
+14. Real-Time Data Masking
+❓ You need to hide sensitive data (like salary or SSN) from certain users. How would you approach this?
+1.Use VPD (Virtual Private Database) or Fine-Grained Access Control (FGAC).
+2.Or use views with CASE statements or masking logic.
+
+15. Scheduling a Job Without External Tools
+❓ You need to run a cleanup script every night at 2 AM. How do you schedule it?
+Use DBMS_SCHEDULER or DBMS_JOB.
+Handle exceptions and logging within the job.
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+how can we used exceptions inside bulk collect explain in details
+🧠 Key Concepts
+1. BULK COLLECT
+Used to fetch multiple rows into a collection:
+SELECT column1, column2 BULK COLLECT INTO collection1, collection2 FROM your_table;
+
+2. FORALL
+Used to apply DML (INSERT/UPDATE/DELETE) on collections:
+FORALL i IN collection.FIRST .. collection.LAST
+   INSERT INTO your_table VALUES (collection(i));
+
+3. SAVE EXCEPTIONS
+Allows the FORALL loop to continue even if some iterations fail.
+
+4. SQL%BULK_EXCEPTIONS
+Captures details of each failed iteration:
+1.COUNT: Number of exceptions
+2.ERROR_INDEX: Index of the failed element
+3.ERROR_CODE: Oracle error code
+4.ERROR_MESSAGE: Error description
+
+🔍 Detailed Example: Using Exceptions in Bulk Collect
+Let’s say you’re inserting employee IDs into a table, but some IDs violate constraints.
+DECLARE
+   TYPE emp_tab IS TABLE OF NUMBER;
+   emp_ids emp_tab := emp_tab(101, 102, NULL, 104, 105); -- NULL will cause error
+
+BEGIN
+   FORALL i IN emp_ids.FIRST .. emp_ids.LAST SAVE EXCEPTIONS
+      INSERT INTO employees (id) VALUES (emp_ids(i));
+
+EXCEPTION
+   WHEN OTHERS THEN
+      FOR i IN 1 .. SQL%BULK_EXCEPTIONS.COUNT LOOP
+         DBMS_OUTPUT.PUT_LINE('Error at index ' || SQL%BULK_EXCEPTIONS(i).ERROR_INDEX ||
+                              ': ' || SQL%BULK_EXCEPTIONS(i).ERROR_MESSAGE);
+      END LOOP;
+END;
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+write a query to count the sunday of from input date to next 30 days?
+create or replace function f1(x1 in date)
+return NUMBER
+is
+n1 date:=x1;
+n2 date:=x1+30;
+n3 number(10):=0;
+BEGIN
+    while n1<=n2
+    loop
+        if to_char(n1,'dy')='sun' THEN
+        n3:=n3+1;
+        end if;
+        n1:=n1+1;
+    end loop;
+    return n3;
+end;
+
+select f1('7/sep/2025') from dual;
+
+
+
+fetch the data from emp table fetch id supposed in table have 100 id and i want 3,6,9,12 like this 
+write ananomus block for that in oracle plsql
+
+declare
+cursor c1 is select * from rani where mod(id,3)=0;
+n1 rani%rowtype;
+begin
+    for i in c1
+    loop
+        dbms_output.put_line(i.id||' '||i.name||' '||i.sal);
+    end loop;
+end;
+
+
+
+
+declare
+cursor c1 is select * from rani where mod(id,2)=0;
+n1 rani%rowtype;
+BEGIN
+    for i in c1
+    loop
+        dbms_output.put_line(i.id||' '||i.name||' '||i.sal);
+    end loop;
+end;
+
+
+
+or
+
+declare
+n1 number(10):=100;
+n2 number(10):=3;
+begin
+    while n2<=n1
+    loop
+        dbms_output.put_line('valaues is in'||' '||n2);
+        n2:=n2+3;
+    end loop;
+end;
+
+or
+
+declare
+n1 number(10):=100;
+BEGIN
+    for i in 1..n1
+    loop
+        if mod(i,3)=0 then
+        dbms_output.put_line('values is divided by two'|| i);
+        end if;
+    end loop;
+end;
+
+
+
+same question but display the output in reverse order
+
+declare
+n1 number(10):=100;
+n2 number(10):=3;
+n3 number(10);
+BEGIN
+    n3:=n1-mod(n1,n2);
+    while n3>=n2
+    loop
+        dbms_output.put_line('values'||n3);
+        n3:=n3-3;
+    end loop;
+end;
+
+or
+
+declare
+n1 number(10):=100;
+BEGIN
+    for i in  reverse 1..n1
+    loop
+        if mod(i,3)=0 then
+        dbms_output.put_line('values is divided by two'|| i);
+        end if;
+    end loop;
+end;
+
+Task: Use a nested table to store and print all multiples of 5 up to 100.
+DECLARE
+  TYPE num_tab IS TABLE OF NUMBER;
+  v_list num_tab := num_tab();
+BEGIN
+  FOR i IN 1..100 LOOP
+    IF MOD(i, 5) = 0 THEN
+      v_list.EXTEND;
+      v_list(v_list.COUNT) := i;
+    END IF;
+  END LOOP;
+
+  FOR i IN 1..v_list.COUNT LOOP
+    DBMS_OUTPUT.PUT_LINE('Multiple of 5: ' || v_list(i));
+  END LOOP;
+END;
+/
+
+
+Task: Write a block that prints all prime numbers up to a given value.
+DECLARE
+  v_max NUMBER := 50;
+  is_prime BOOLEAN;
+BEGIN
+  FOR i IN 2..v_max LOOP
+    is_prime := TRUE;
+    FOR j IN 2..i-1 LOOP
+      IF MOD(i, j) = 0 THEN
+        is_prime := FALSE;
+        EXIT;
+      END IF;
+    END LOOP;
+    IF is_prime THEN
+      DBMS_OUTPUT.PUT_LINE('Prime: ' || i);
+    END IF;
+  END LOOP;
+END;
+/
+
+Task: Print top 5 salaries from the emp table.
+declare
+cursor c1 is select name,sal from
+(select name,sal,dense_rank() over(order by sal desc) r from rani) 
+where r<=5;
+BEGIN
+    for i in c1
+    loop
+    dbms_output.put_line('data is in'||
+    i.name||' '||i.sal);
+    end loop;
+end;
+
+Task: Use aggregate functions inside PL/SQL to calculate total and average salary.
+DECLARE
+  v_total   NUMBER;
+  v_average NUMBER;
+BEGIN
+  SELECT SUM(salary), AVG(salary)
+  INTO v_total, v_average
+  FROM emp;
+
+  DBMS_OUTPUT.PUT_LINE('Total Salary: ' || v_total);
+  DBMS_OUTPUT.PUT_LINE('Average Salary: ' || ROUND(v_average, 2));
+END;
+/
+
+Task: Print top 5 salaries from the emp table with anaynomus block
+SET SERVEROUTPUT ON;
+
+DECLARE
+  CURSOR c_top_salaries IS
+    SELECT ename, sal
+    FROM (
+      SELECT ename, sal
+      FROM emp
+      ORDER BY sal DESC
+    )
+    WHERE ROWNUM <= 5;
+
+BEGIN
+  FOR rec IN c_top_salaries LOOP
+    DBMS_OUTPUT.PUT_LINE('Name: ' || rec.ename || ' | Salary: ' || rec.sal);
+  END LOOP;
+END;
+/
+
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+create or replace procedure p1
+is
+begin
+    for i in(select sum(amount) s1,sum(decode(type,'C',amount))c1,sum(decode(type,'D',amount)) D1 from credite)
+    loop
+        dbms_output.put_line(i.s1||' '||i.c1||' '||i.d1);
+    end loop;
+end;
+
+begin
+    p1;
+end;
+
+create or replace procedure p1
+is
+begin
+    for i in (select id, case when count(id) over(partition by id order by id)>1  
+    then 'true' else 'false' end f1 from credite) 
+    loop
+       dbms_output.put_line(i.id||' '||i.f1);
+    end loop;
+end;
+
+begin
+    p1;
+end; 
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+create or replace procedure p1(x1 in number,x2 in varchar2,x3 in number)
+is
+n1 varchar2(10):='';
+n2 varchar2(10):='';
+n3 number(10) :=1;
+begin
+    dbms_output.put_line('***********number values*********');
+    for i in reverse 1..length(to_char(x1))
+    loop
+        n1:=n1||substr(x1,i,1);
+    end loop;
+    dbms_output.put_line('original value'||' '||x1);
+    dbms_output.put_line('original to reverse value'||' '||n1);
+     
+    if n1=x1 then
+    dbms_output.put_line('string is palindrom'||' '||n1);
+    else 
+    dbms_output.put_line('string is not palindrom'||' '||n1);
+    end if;
+
+
+
+    dbms_output.put_line('***********varchar values*********');
+    for i in reverse 1..length(x2)
+    loop
+        n2:=n2||substr(x2,i,1);
+    end loop;
+     dbms_output.put_line('original value'||' '||x2);
+     dbms_output.put_line('original to reverse value'||' '||n2);
+
+    if n2=x2 then
+    dbms_output.put_line('string is palindrom'||' '||n2);
+    else 
+    dbms_output.put_line('string is not palindrom'||' '||n2);
+    end if;
+
+    dbms_output.put_line('**************factorial of number************');
+    for i in 1..x3
+    loop
+        n3:=n3*i;
+    end loop;
+    dbms_output.put_line('factorial of number is'||n3);
+end;
+
+begin
+    p1('12321','kalyani',5);
+end;
+
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Exceptions Concepts
+1.excpetions types
+  1.Predefined Exceptions.
+  2. User-Defined Exceptions.
+  3. Non-Predefined Oracle Exceptions.
+
+
+🔄 Exception Execution Flow
+PL/SQL blocks have three parts:
+1.Declaration Section
+2.Execution Section
+3.Exception Handling Section
+
+
+Execution Flow:
+1.If no error occurs → EXCEPTION block is skipped.
+2.If an error occurs → control jumps to the matching WHEN clause.
+3.If no match → Oracle raises an unhandled exception.
+
+
+Execution Flow:
+PL/SQL starts here.
+1.Statements are executed sequentially.
+2.If all statements run without error, control skips the EXCEPTION block and exits normally.
+3.If an error occurs, control jumps immediately to the EXCEPTION section.
+
+
+Exception Flow:
+1.When an error occurs, Oracle searches for a matching WHEN clause.
+2.If found, it executes that block.
+3.If not found, the error propagates to the calling environment.
+
+
+🔁 Nested Blocks and Propagation
+PL/SQL supports nested blocks. If an inner block raises an exception and doesn’t handle it, the error bubbles up to the outer block.
+
+
+🔄 Exception Propagation: How It Works
+When an exception occurs in a nested block:
+1.Oracle checks the inner block’s exception section.
+2.If the exception is handled there, execution continues after the inner block.
+3.If not handled, the exception propagates to the outer block.
+4.If still unhandled, it bubbles up to the calling environment (procedure, function, or client).
+BEGIN
+    DBMS_OUTPUT.PUT_LINE('Outer block starts');
+
+    BEGIN
+        DBMS_OUTPUT.PUT_LINE('Inner block starts');
+
+        -- Simulate an error
+        RAISE NO_DATA_FOUND;
+
+        DBMS_OUTPUT.PUT_LINE('Inner block ends'); -- Skipped due to error
+    EXCEPTION
+        WHEN TOO_MANY_ROWS THEN
+            DBMS_OUTPUT.PUT_LINE('Handled TOO_MANY_ROWS in inner block');
+            -- NO_DATA_FOUND not handled here, so it propagates
+    END;
+
+    DBMS_OUTPUT.PUT_LINE('Outer block continues'); -- Skipped due to propagated error
+EXCEPTION
+    WHEN NO_DATA_FOUND THEN
+        DBMS_OUTPUT.PUT_LINE('Handled NO_DATA_FOUND in outer block');
+END;
+
+
+can i handel multple exception in one block if yes then explain the flow of executions
+🔄 Execution Flow: Step-by-Step
+1. Normal Execution Begins
+1.1 PL/SQL starts executing the statements in the BEGIN block.
+1.2 Statements run sequentially.
+
+2. Error Occurs
+2.1 If an error happens, PL/SQL immediately stops normal execution.
+2.2 Control jumps to the EXCEPTION section.
+
+3. Matching WHEN Clause Found
+3.1 Oracle checks each WHEN clause in order.
+3.2 If a match is found, that block is executed.
+3.3 After handling, control exits the block — it does not return to the BEGIN section.
+
+4. No Match Found
+If no matching WHEN clause exists, Oracle raises an unhandled exception to the calling environment (procedure, function, or client).
+
+DECLARE
+    v_salary NUMBER;
+BEGIN
+    SELECT salary INTO v_salary FROM employees WHERE emp_id = 9999; -- May raise NO_DATA_FOUND
+
+    v_salary := v_salary / 0; -- Will raise ZERO_DIVIDE
+
+EXCEPTION
+    WHEN NO_DATA_FOUND THEN
+        DBMS_OUTPUT.PUT_LINE('Employee not found.');
+
+    WHEN ZERO_DIVIDE THEN
+        DBMS_OUTPUT.PUT_LINE('Cannot divide by zero.');
+
+    WHEN OTHERS THEN
+        DBMS_OUTPUT.PUT_LINE('Unexpected error: ' || SQLERRM);
+END;
+
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
